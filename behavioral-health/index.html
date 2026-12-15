@@ -317,12 +317,17 @@
         padding: 10px;
       }
     }
-  </style>
+  dialog{width:min(580px,93vw);max-height:85dvh;color:inherit;background:#102d34;border:1px solid #47646b;border-radius:18px;padding:24px}
+dialog::backdrop{background:#041216ce}
+.brief p{margin:5px 0 16px}
+.brief h1{font-size:clamp(34px,4vw,52px);margin:10px 0 20px}
+</style>
   <header>
     <strong><span>✳</span> On Call</strong><small>Behavioral health</small
     ><button class="quiet" onclick="intro()">Restart</button>
   </header>
   <main tabindex="-1"></main>
+<dialog id="brief" aria-labelledby="briefTitle"><form method="dialog"><div class="row"><small id="briefTitle">Referral · Community clinic</small><button class="quiet">Close ×</button></div><div class="brief" id="referral"></div></form></dialog>
   <footer>
     Fictional teaching case · Faculty review pending · No personal data
     collected <button class="quiet" onclick="faculty()">Faculty guide</button>
@@ -361,13 +366,21 @@
       thread = "",
     ) {
       $("main").innerHTML =
-        `<section class="${thread ? "session" : ""}"><aside><div class=photo role=img aria-label="Portrait of Elena"></div><div class=bio><h3>Elena</h3><p>Parent of three · Arroyo</p><button class=quiet onclick="$('#cue').hidden=false">Observe demeanor</button><p hidden class=cue id=cue>${cue}</p></div></aside>${thread}<article>${html}</article></section>`;
+        `<section class="${thread ? "session" : ""}"><aside><div class=photo role=img aria-label="Portrait of Elena"></div><div class=bio><h3>Elena</h3><p>Parent of three · Arroyo</p><button class=quiet onclick="$('#cue').hidden=false">Observe demeanor</button> ${thread?btn("document.getElementById('brief').showModal()","Case background","quiet"):""}<p hidden class=cue id=cue>${cue}</p></div></aside>${thread}<article>${html}</article></section>`;
       $("main").focus({ preventScroll: true });
       scrollTo(0, 0);
     }
+    const referral = `<small>Meet Elena</small>
+<p>Elena lives in Arroyo with her three children. She leaves for work at six each morning. Her sister gets eight-year-old Mateo ready for school. On the bus, Elena usually texts to ask how his morning went.</p>
+<small>Why the pediatric team referred her</small>
+<p>Mateo has asthma. After his second emergency visit in six weeks, Elena told his pediatrician, “Even when he’s fine, I keep wondering if I’m missing something.” She agreed to meet with behavioral health for support.</p>
+<small>Today · Your first meeting</small>
+<p>Elena missed two appointments. The chart gives no reason. Today she came straight from work and has ten minutes before her bus. She agreed to talk in private. When you open your notebook, she looks at your pen.</p>
+<div class=cue><strong>Elena is your client.</strong> As a supervised trainee, you’ve explained privacy and its limits. Find out what she wants help with and agree on one step she feels able to take. She can also choose to stop.</div>`
+    $("#referral").innerHTML=referral
     function intro() {
       show(
-        `<small>Community clinic · 3 minute case</small><h1>Before the<br>next rain</h1><p>Mateo has been back to the emergency department for asthma. His mother, Elena, has missed two counseling appointments. Today she has ten minutes before her bus.</p><blockquote>“Are you going to write down that I’m a bad mom?”</blockquote><p>You’re a supervised trainee in a private room. Privacy and its limits have been explained. Your task is to understand what matters to Elena and agree on one next step.</p><small>Choose your perspective</small>${roles.map((r, i) => btn("start(" + i + ")", r + " →")).join("")}`,
+        `<div class=brief><small>Community clinic · Referral brief</small><h1>Before the next rain</h1>${referral}</div><small>Choose your perspective</small>${roles.map((r, i) => btn("start(" + i + ")", r + " →")).join("")}`,
       );
     }
     const openings = [
@@ -510,7 +523,7 @@
       previous = recap;
     }
     function faculty() {
-      show(`<small>School of Behavioral Health · Discussion prototype</small><h2>One family, three perspectives</h2><p>Ask two learners to try different openings. Pause after Elena responds. Which words changed her willingness to continue?</p>
+      show(`<small>School of Behavioral Health · Discussion prototype</small><h2>One family, three perspectives</h2><details><summary>Elena’s full story · Faculty spoilers</summary><p>Elena’s last two appointments fell during paid shifts. Losing an hour of pay matters. Today she arranged to leave early. She worries the missed visits will be read as evidence that she doesn’t care for Mateo.</p><p>Rain soaks the bedroom wall. Elena fears that reporting it could put their housing at risk. She watches Mateo breathe at night and is exhausted at work. She relies on her sister, who feels mistrusted when the texts keep coming. The family shares a car and a refill waited nine days at the pharmacy.</p><p>Elena wants to keep Mateo safe without risking her job, housing or family support. Ask learners which details Elena shared in their encounter and which remain unknown to them. The story establishes neither a psychiatric diagnosis nor the cause of Mateo’s asthma flares.</p></details><p>Ask two learners to try different openings. Pause after Elena responds. Which words changed her willingness to continue?</p>
  <details open><summary>Social work</summary><p>Explore housing, income and access. What permission would you need before contacting another organization?</p></details>
  <details open><summary>Clinical psychology</summary><p>Distinguish worry, sleep disruption and functional impact. What information is missing before forming a clinical impression?</p></details>
  <details open><summary>Marriage & family therapy</summary><p>Trace the sequence of checking, misunderstanding and conflict. How could you invite another perspective with Elena’s consent?</p></details>

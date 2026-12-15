@@ -24,6 +24,7 @@ function chart() {
     "ED chart",
     [
       data[5][7],
+      ...(has("localization") ? [scenario.exam.fundus[1]] : []),
       ...log.filter((x) => scenario.exam[x.id]).map((x) => x.line),
     ].join(" "),
   );
@@ -49,7 +50,16 @@ function eyeAction(id) {
       "<h2>Before dilation</h2><p>Document visual acuity, pupils and fields first in this simulation. You can page retina at any time.</p>",
     );
   const [label, line] = scenario.history[id] || scenario.exam[id];
+  if (id === "fundus") {
+    eyeRecord(
+      id,
+      label,
+      "Dilated exam performed. Review the teaching image and record an observation to reveal the simulated findings.",
+    );
+    return openStudy();
+  }
   eyeRecord(id, label, line);
+  if (id === "oct") openStudy("oct");
 }
 function eyeOptions(group) {
   return (
@@ -59,7 +69,7 @@ function eyeOptions(group) {
           id !== "page" &&
           !has(id) &&
           (!req || has(req)) &&
-          (id !== "oct" || has("fundus")),
+          (id !== "oct" || has("localization")),
       )
       .map(
         ([id, [q]]) =>
@@ -70,8 +80,8 @@ function eyeOptions(group) {
 }
 function encounter() {
   if (complete)
-    return '<small>Consult accepted · Retina service</small><h1>Shift complete</h1><p>Dr. Patel is receiving Daniel for emergency repair planning. The ED team confirms escort and transport arrangements.</p><button onclick="debrief()">Review consult</button>';
-  return `<small>Room 6 · Ophthalmology</small><h1>Daniel Reed</h1><p class=say>${eyeLine}</p><div class="clinical tools"><button onclick="chart()">Chart</button>${has("page") ? "<b>Retina contacted</b>" : '<button data-action="page" onclick="eyeAction(\'page\')">Page retina now</button>'}<button onclick="diagnose()">Impression</button><button class=go onclick="eyeReport()">Disposition</button></div><div class=tools>${["History", "Exam", "Discussion"].map((t) => `<button aria-pressed="${t === eyeTopic}" onclick="eyeTopic='${t}';render()">${t}</button>`).join("")}</div>${eyeOptions(eyeTopic === "Exam" ? scenario.exam : Object.fromEntries(Object.entries(scenario.history).filter(([id]) => ["explain", "prognosis"].includes(id) === (eyeTopic === "Discussion"))))}<div class=tools><button onclick="coach()">Coach</button><button onclick="go(5)">Step away</button><button onclick="debrief()">Debrief</button></div>`;
+    return '<small>Consult accepted · Retina service</small><h1>Shift complete</h1><p>Dr. Patel is receiving Daniel for emergency repair planning. The ED team confirms escort and transport arrangements.</p><button onclick="debrief()">Review consult</button><button onclick="openStudy()">Images</button>';
+  return `<small>Room 6 · Ophthalmology</small><h1>Daniel Reed</h1><p class=say>${eyeLine}</p><div class="clinical tools"><button onclick="chart()">Chart</button>${has("page") ? "<b>Retina contacted</b>" : '<button data-action="page" onclick="eyeAction(\'page\')">Page retina now</button>'}${has("onset") || has("fundus") ? `<button id="images" onclick="openStudy('${has("fundus") ? "fundus" : "perspective"}')">Images</button>` : ""}<button onclick="diagnose()">Impression</button><button class=go onclick="eyeReport()">Disposition</button></div><div class=tools>${["History", "Exam", "Discussion"].map((t) => `<button aria-pressed="${t === eyeTopic}" onclick="eyeTopic='${t}';render()">${t}</button>`).join("")}</div>${eyeOptions(eyeTopic === "Exam" ? scenario.exam : Object.fromEntries(Object.entries(scenario.history).filter(([id]) => ["explain", "prognosis"].includes(id) === (eyeTopic === "Discussion"))))}<div class=tools><button onclick="coach()">Coach</button><button onclick="go(5)">Step away</button><button onclick="debrief()">Debrief</button></div>`;
 }
 function coach() {
   popup(
@@ -84,6 +94,7 @@ function diagnose() {
       "Impression",
       "Right rhegmatogenous retinal detachment, fovea attached.",
     );
+  if (has("fundus") && !has("localization")) return openStudy();
   if (!has("fundus"))
     return popup(
       "<h2>Working impression</h2><p>Examine the peripheral retina before finalizing. Escalate suspected vision-threatening disease immediately.</p>",
@@ -177,13 +188,16 @@ function debrief() {
       (has("ride")
         ? "Daniel agreed not to drive."
         : "How will Daniel travel safely?") +
-      "</p><h3>Clinical references</h3><p>These sources inform the teaching points. Patient details, exam values and game rules are simulated. No diagnostic image is shown.</p>" +
+      "</p><h3>Clinical references</h3><p>These sources inform the teaching points. Patient details, exam values and game rules are simulated. The two teaching photographs come from separate people. Daniel’s OCT diagram and symptom view are simulations.</p>" +
       scenario.sources
         .map(
           ([t, u]) =>
             `<p><a style="color:#9ce8df" href="${u}" target="_blank" rel="noopener">${t} ↗</a></p>`,
         )
         .join("") +
+      (has("localization")
+        ? '<button onclick="openStudy()">Review marked image</button>'
+        : "") +
       "<h3>Decision history</h3><ol>" +
       log
         .map((x) => "<li><b>" + x.label + "</b><br>" + x.line + "</li>")

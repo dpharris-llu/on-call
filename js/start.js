@@ -72,6 +72,13 @@ async function start() {
     $("#plan button:nth-of-type(2)").textContent = scenario.room;
     $("#plan button:nth-of-type(3)").remove();
   }
+  if (unit === "eye") {
+    const style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = "./css/viewer.css";
+    document.head.append(style);
+    await loadScript("viewer");
+  }
   await loadScript("navigation");
   if (cardio) await loadScript("cardiology");
   if (unit === "eye")

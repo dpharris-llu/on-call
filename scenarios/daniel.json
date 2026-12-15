@@ -184,5 +184,34 @@
       "American Family Physician · Eye Emergencies, assessment and referral",
       "https://www.aafp.org/pubs/afp/issues/2020/1101/p539.html"
     ]
-  ]
+  ],
+  "imaging": {
+    "photos": [
+      {
+        "file": "study-a.jpg",
+        "caption": "A · Wide-field teaching image",
+        "alt": "Wide-field fundus photograph for independent observation",
+        "author": "Rocco1963",
+        "source": "https://commons.wikimedia.org/wiki/File:Distacco_di_retina.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "file": "study-b.jpg",
+        "caption": "B · Left eye reference",
+        "alt": "Comparison fundus photograph from another individual",
+        "author": "Mikael Häggström",
+        "source": "https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg",
+        "license": "CC0 1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "annotation": {
+      "x": 0.218,
+      "y": 0.409,
+      "width": 0.21,
+      "height": 0.24
+    },
+    "review": "Unverified teaching overlay. Ophthalmology faculty review pending."
+  }
 }

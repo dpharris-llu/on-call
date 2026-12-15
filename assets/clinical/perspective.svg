@@ -1,0 +1,14 @@
+<svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
+<title>Illustrative right-eye view of a page of music with floaters and a lower shadow</title>
+<defs>
+<linearGradient id="shadow" x2="0" y2="1"><stop stop-color="#15151f" stop-opacity=".025"/><stop offset=".27" stop-color="#12131b" stop-opacity=".78"/><stop offset=".73" stop-color="#060912" stop-opacity=".98"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+<g id="staff" stroke="#302b21" stroke-width="2"><path d="M90 0H810M90 14H810M90 28H810M90 42H810M90 56H810M95 0V56M804 0V56M455 0V56"/>
+<g id="note"><ellipse rx="10" ry="6" transform="rotate(-18)"/><path d="M9 0V-43"/></g>
+<use href="#note" x="160" y="42"/><use href="#note" x="249" y="35"/><use href="#note" x="327" y="21"/><use href="#note" x="404" y="35"/><use href="#note" x="516" y="42"/><use href="#note" x="589" y="21"/><use href="#note" x="673" y="14"/><use href="#note" x="748" y="42"/></g>
+</defs>
+<rect width="900" height="480" fill="#c6bca5"/><rect x="44" width="812" height="480" fill="#fff9e7"/>
+<text x="450" y="52" font-family="serif" font-size="30" text-anchor="middle">Afternoon practice</text>
+<use href="#staff" y="106"/><use href="#staff" y="226"/><use href="#staff" y="346"/>
+<g opacity=".55" filter="url(#soft)"><circle cx="178" cy="90" r="10"/><circle cx="231" cy="174" r="6"/><circle cx="550" cy="157" r="9"/><path d="M570 52q45 -15 27 25t28 5M250 60q-30 70 15 45t30 24" stroke="black" stroke-width="8" fill="none"/></g>
+<path fill="url(#shadow)" d="M0 260Q450 215 900 302V480H0Z"/></svg>

@@ -1,0 +1,132 @@
+dialog:has(#studio) {
+  width: min(1280px, 98vw);
+  padding: 14px;
+  background: #091a20;
+  color: #f6f8f6;
+  max-height: 96dvh;
+}
+#studio {
+  font-size: 14px;
+}
+#studio h2 {
+  font-size: 26px;
+}
+#studio p {
+  margin: 8px 0;
+  max-width: none;
+}
+#studio a {
+  color: #9ce4dc;
+}
+#studio button {
+  padding: 8px 11px;
+  margin: 2px;
+}
+#studio [aria-pressed="true"] {
+  background: #a9e7da;
+  color: #10262c;
+}
+#studio .strip {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+#studies {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(min(365px, 100%), 1fr));
+}
+#studies figure {
+  margin: 0;
+  min-width: 0;
+}
+#studies figcaption {
+  color: #c8dfdf;
+  margin: 4px 0;
+}
+.viewport {
+  height: min(48vh, 550px);
+  background: #010507;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+  border: 1px solid #33515a;
+  border-radius: 6px;
+}
+.viewport:focus-visible {
+  outline: 3px solid #ffcf91;
+}
+.viewport img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.viewport .target {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #70ecff;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 2px black;
+}
+.viewport .guide {
+  border: 2px dashed #ffd16b;
+  background: #ffdf5010;
+  border-radius: 50%;
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+#studio .muted {
+  color: #b5c9cc;
+  font-size: 13px;
+}
+#studio .strip label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 2px;
+}
+#studio input[type="range"] {
+  width: 110px;
+  accent-color: #83d6c7;
+}
+#studio select {
+  max-width: 100%;
+  white-space: normal;
+}
+#studio details {
+  margin-top: 12px;
+}
+#studio summary {
+  cursor: pointer;
+  color: #aacccf;
+}
+#studio .sheet {
+  width: 100%;
+  max-height: 50vh;
+  display: block;
+  object-fit: contain;
+  background: #02090c;
+}
+#studio #status {
+  color: #ffd294;
+}
+@media (max-width: 780px) {
+  #studies .viewport {
+    height: 34vh;
+  }
+  #studies:has(figure + figure) .viewport {
+    height: 26vh;
+  }
+  #studio button {
+    font-size: 13px;
+  }
+}

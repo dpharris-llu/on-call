@@ -39,3 +39,11 @@ Keep sequential changes to scripts and their JSON in one release. After deployme
 - [American Family Physician, Eye Emergencies](https://www.aafp.org/pubs/afp/issues/2020/1101/p539.html) discusses assessment and referral.
 
 The patient, exam results, interaction sequence and handoff criteria are fictional teaching choices. The portrait is illustrative. This scenario awaits ophthalmology faculty review.
+
+## Ophthalmology image credits
+
+The photographs are independent teaching examples from different individuals. They are not images of the fictional patient. Both JPEGs are redistributed unchanged. Viewer overlays and contrast are rendered separately. The teaching annotation is ungraded and awaits specialist review.
+
+- Study A, [Distacco di retina](https://commons.wikimedia.org/wiki/File:Distacco_di_retina.jpg) by Rocco1963, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The study A overlay is also offered under CC BY-SA 4.0.
+- Study B, [Fundus photograph of normal left eye](https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg) by Mikael Häggström, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- The symptom illustration and central OCT diagram are original educational schematics. Neither is a diagnostic test result.

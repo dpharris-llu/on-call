@@ -1,0 +1,14 @@
+<svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+<title>Simulated horizontal OCT section through the right fovea</title>
+<rect width="900" height="360" fill="#040d13"/>
+<path fill="#4e626e" d="M40 105 Q300 68 390 146 Q450 212 510 146 Q600 68 860 105 L860 231 Q450 210 40 231Z"/>
+<g fill="none">
+<path stroke="#e3edea" stroke-width="5" d="M40 105 Q300 68 390 146 Q450 212 510 146 Q600 68 860 105"/>
+<path stroke="#233843" stroke-width="16" d="M40 133 Q300 97 390 162 Q450 220 510 162 Q600 97 860 133"/>
+<path stroke="#a1b5bb" stroke-width="8" d="M40 155 Q310 123 390 174 Q450 215 510 174 Q590 123 860 155"/>
+<path stroke="#182d39" stroke-width="18" d="M40 187 Q300 162 410 200 Q450 212 490 200 Q600 162 860 187"/>
+<path stroke="#b8cacb" stroke-width="6" d="M40 212 Q450 198 860 212"/>
+<path stroke="#eef7ed" stroke-width="10" d="M40 231 Q450 210 860 231"/>
+<path stroke="#516771" stroke-width="24" d="M40 253 Q450 232 860 253"/>
+</g>
+<g font-family="sans-serif" fill="#b3d9da" font-size="19"><text x="40" y="44">OD   /   Horizontal section</text><text x="40" y="325">Illustrative layers · Not to scale</text><text x="860" y="325" text-anchor="end">Foveal center at midline</text></g></svg>

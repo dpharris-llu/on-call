@@ -39,6 +39,9 @@ with sync_playwright() as p:
           start('exam');run()
           check(state.done.length===12&&state.best===24)
           start('build');run()
+          for(let i=0;i<12;i++){lesson(i);fit();check(!!document.querySelector('figure'));document.querySelector('button.dot')?.click()}
+          start('visual');run();check(results.length===12)
+          liverLab();pickOrgan(0);liverLab(2);run();check(main.innerText.includes('Explain hepatomegaly'))
           start('check',0)
           $('.choice[onclick^="answer(false"]').click()
         }""")

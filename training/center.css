@@ -237,3 +237,141 @@ button:disabled {
     overflow-wrap: anywhere;
   }
 }
+.plate {
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #0a2026;
+  border-radius: 14px;
+  overflow: hidden;
+  align-items: center;
+}
+.paper,
+.organs button {
+  background: #fcfbf6;
+  color: #10363c;
+  text-align: center;
+}
+.paper {
+  align-content: center;
+  height: 100%;
+  padding: 10px;
+}
+.frame,
+.pair > div {
+  position: relative;
+}
+.frame {
+  max-width: 285px;
+  margin: auto;
+}
+.organ {
+  background: url(atlas.jpg) 0 0 /300% 300%;
+  aspect-ratio: 1;
+}
+.pair,
+.organs {
+  display: flex;
+  align-items: end;
+}
+.pair > div,
+.organs button {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+.pair > div:first-child .organ {
+  transform: scale(0.68);
+}
+.organs button {
+  overflow: hidden;
+  border: 3px solid transparent;
+}
+.organs button:hover {
+  border-color: #ffd28a;
+}
+.dot,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.dot {
+  inset: auto;
+  transform: translate(-50%, -50%);
+  background: #103944;
+  color: white;
+  padding: 0;
+  width: 31px;
+  height: 31px;
+  line-height: 27px;
+  border-radius: 100%;
+  border: 2px solid white;
+  box-shadow: 0 1px 6px #0007;
+  margin: 0;
+}
+figcaption {
+  padding: 18px;
+}
+figcaption p {
+  margin: 6px 0;
+  color: white;
+  font-size: 18px;
+}
+output {
+  display: block;
+  margin-top: 12px;
+  color: var(--mint);
+}
+.time {
+  font-size: 14px;
+}
+mark {
+  background: #ffd18c;
+  padding: 3px;
+}
+.parts .prefix {
+  color: #c7bbff;
+}
+.parts .root {
+  color: var(--mint);
+}
+.parts .suffix {
+  color: var(--gold);
+}
+.parts .vowel {
+  color: #ffada1;
+}
+.parts label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .p3 .frame {
+    animation: breathe 2s ease-in-out infinite;
+  }
+  .p2 .frame {
+    animation: breathe 0.462s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(0.88);
+    }
+    50% {
+      transform: scale(0.99);
+    }
+  }
+}
+@media (max-width: 620px) {
+  .plate {
+    display: block;
+  }
+  .frame {
+    max-width: 226px;
+  }
+  .parts {
+    font-size: 14px;
+  }
+}

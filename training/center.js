@@ -34,13 +34,13 @@ const meter = () =>
   `<progress max="12" value="${state.done.length}"></progress><div class=muted>${state.done.length} of 12 lessons passed · Best assessment ${state.best === null ? "—" : state.best + "/24"}</div>`;
 function home() {
   show(`<section class=hero><small>On Call &nbsp; / &nbsp; Independent study</small><h1>Clinical<br>Training Center</h1><p>Build skills you can use in any clinical setting. Start here, at your own pace.</p><div>${link("course", "Enter medical terminology →", true)}</div></section>
- <section><small>Module 01 &nbsp; / &nbsp; All professions</small><div class=row><h2>Medical terminology</h2>${link("library", "Browse 72 terms")}</div><p>Take a word apart, build it from memory and explain a chart entry to a patient.</p>${meter()}</section>`);
+ <section><small>Module 01 &nbsp; / &nbsp; All professions</small><div class=row><h2>Medical terminology</h2>${link("library", "Browse 72 terms")}${link("visual", "Visual assessment")}</div><p>Take a word apart, build it from memory and explain a chart entry to a patient.</p>${meter()}</section>`);
 }
 function overview() {
   const next = course.findIndex((_, i) => !state.done.includes(i));
   show(`<small>Module 01 · Independent study</small><h1>Medical terminology</h1><p>Study six terms per lesson. Get at least 6 of 7 checks right to pass a lesson. Missed terms stay in Review until you recall them there.</p>${meter()}<br>
  ${next < 0 ? link("exam", "Take assessment", true) : link("lesson/" + next, (state.done.length ? "Continue" : "Start") + " · " + course[next].title, true)}
- ${link("review", "Review missed terms")}${link("build", "Word builder")}
+ ${link("review", "Review missed terms")}${link("build", "Word builder")}${link("visual", "Visual assessment")}${link("liver", "Liver lab")}
  <div class=grid>${course
    .map(
      (u, i) =>
@@ -53,15 +53,45 @@ function overview() {
  <section><small>Final assessment</small><h2>Can you translate the chart?</h2><p>24 questions across all 12 lessons. Aim for 20 correct. You can take this at any time.</p>${link("exam", "Begin assessment →", true)}</section>`);
 }
 const clean = (p) => p.replaceAll("/", "");
+const prefixes =
+  "uni bi sub intra inter peri brady tachy hyper hypo dys a olig poly hemi primi multi ante post".split(
+    " ",
+  );
 const parts = (t) =>
-  `<div class=parts>${t.parts.map(([part, m]) => `<span><b>${part}</b>${m.replaceAll("-", " ")}</span>`).join("")}</div>`;
+  `<div class=parts>${t.parts
+    .map(([part, m], idx) => {
+      const kind =
+        idx === 0 && prefixes.includes(part)
+          ? "prefix"
+          : idx === t.parts.length - 1 &&
+              ![
+                "lateral",
+                "cutaneous",
+                "venous",
+                "costal",
+                "orbital",
+                "partum",
+                "gravida",
+                "men",
+              ].includes(part)
+            ? "suffix"
+            : "root";
+      const [base, vowel] = part.split("/");
+      return (
+        `<span class=${kind}><label>${kind}</label><b>${base}</b>${m.replaceAll("-", " ")}</span>` +
+        (vowel
+          ? "<span class=vowel><label>Link</label><b>o</b>joining vowel</span>"
+          : "")
+      );
+    })
+    .join("")}</div>`;
 function lesson(i, j = 0) {
   const u = course[i],
     t = u.terms[j];
   card(`${title}<h2>${i + 1}. ${u.title}</h2><p>${u.lesson}</p><hr><small>Term ${j + 1} of 6</small><h2>${t.word}</h2>${parts(t)}<p>${t.meaning}</p>
  <div class=row>${j ? button("lesson(" + i + "," + (j - 1) + ")", "← Previous") : link("course", "All lessons")}
  ${j < 5 ? button("lesson(" + i + "," + (j + 1) + ")", "Next term →", true) : link("check/" + i, "Start lesson check →", true)}</div>
- <p>The slash marks a combining vowel. Omit the slash when spelling the word.</p>${link("check/" + i, "Skip to check")}`);
+ <p>Read the colors from left to right. A linking vowel connects parts.</p>${link("check/" + i, "Skip to check")} ${lessonPlate(i)}`);
 }
 function library() {
   show(
@@ -99,6 +129,7 @@ function shuffle(arr) {
 }
 let mode, queue, index, results, unit, selected, bank;
 const labels = {
+  visual: "Visual assessment",
   check: "Lesson check",
   review: "Recall practice",
   build: "Word builder",
@@ -109,6 +140,10 @@ function start(type, i) {
   unit = i;
   index = 0;
   results = [];
+  if (type === "visual")
+    queue = shuffle(
+      plates.map(([j], k) => [course[k].terms[j], k === 0 ? "build" : "term"]),
+    );
   const note = (u) => [
     u.terms.find((t) => u.note.includes("[" + t.word + "]")),
     "note",
@@ -146,6 +181,7 @@ function start(type, i) {
   ask();
 }
 function ask() {
+  if (mode === "liver" && index === 1) return liverLab(results[0].ok ? 3 : 2);
   if (index === queue.length) return finish();
   const [t, kind] = queue[index],
     u = course[t.i];
@@ -187,7 +223,7 @@ function ask() {
       .join("");
   }
   card(
-    `<small>${labels[mode]} · ${index + 1} of ${queue.length}</small><progress max=${queue.length} value=${index}></progress><h2>${prompt}</h2>${actions}`,
+    `<small>${labels[mode] || "Liver lab"} · ${index + 1} of ${queue.length}</small><progress max=${queue.length} value=${index}></progress>${mode === "visual" || mode === "liver" ? drawPlate(t.i) : "<h2>" + prompt + "</h2>"}${actions}`,
   );
   if (kind === "build") assemble();
   if ($("form"))
@@ -229,7 +265,7 @@ function answer(ok, value = "") {
   save();
   if (mode === "exam") return ask();
   card(
-    `<small>${labels[mode]}</small><h2>${ok ? "Correct" : "Take another look"}</h2><div class="${ok ? "good" : "bad"}"><div id=given></div>${explanation(t, kind)}</div>${button("ask()", index === queue.length ? "See results" : "Next →", true)}`,
+    `<small>${labels[mode] || "Liver lab"}</small><h2>${ok ? "Correct" : "Take another look"}</h2><div class="${ok ? "good" : "bad"}"><div id=given></div>${explanation(t, kind)}${mode === "visual" ? plates[t.i][3] : ""}</div>${button("ask()", mode === "liver" ? (ok ? "Explain to patient" : "Try again") : index === queue.length ? "See results" : "Next →", true)}`,
   );
   if (!ok) $("#given").textContent = "Your answer — " + (value || "Skipped");
 }
@@ -256,6 +292,7 @@ function finish() {
 function route() {
   const [path, num] = location.hash.slice(1).split("/"),
     i = Number(num);
+  if (path === "liver") return liverLab();
   if (path === "course") return overview();
   if (path === "library") return library();
   if (path === "lesson" && course[i]) return lesson(i);
@@ -264,7 +301,7 @@ function route() {
   if (path === "sources")
     return card(
       title +
-        `<h2>Study references</h2><p><a href="https://medlineplus.gov/appendixa.html">MedlinePlus · Word parts and what they mean</a></p><p><a href="https://medlineplus.gov/medwords/medicalwords.html">National Library of Medicine · Understanding medical words</a></p><p>Original practice items with simplified word divisions. Use context to confirm meanings. Examples are fictional.</p><h2>Progress</h2>${meter()}<p>${persistent ? "This browser stores passed lessons, missed terms and your best score. Shared browsers share progress." : "Storage unavailable. Progress lasts only until you leave."} Leaving an activity ends the current attempt.</p>${button("resetProgress()", "Clear saved progress")}`,
+        `<h2>Study references</h2><p><a href="https://medlineplus.gov/appendixa.html">MedlinePlus · Word parts and what they mean</a></p><p><a href="https://medlineplus.gov/medwords/medicalwords.html">National Library of Medicine · Understanding medical words</a></p><p>Original practice items with simplified word divisions. Use context to confirm meanings. Examples are fictional. AI-generated illustrations and animated diagrams are schematic and pending faculty review.</p><h2>Progress</h2>${meter()}<p>${persistent ? "This browser stores passed lessons, missed terms and your best score. Shared browsers share progress." : "Storage unavailable. Progress lasts only until you leave."} Leaving an activity ends the current attempt.</p>${button("resetProgress()", "Clear saved progress")}`,
     );
   home();
 }

@@ -1,0 +1,184 @@
+.opening {
+  background: #123c38;
+  color: #fcf8e9;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(20px, 4vw, 56px);
+}
+.opening small {
+  color: var(--lime);
+}
+.opening h1 {
+  font-size: clamp(56px, 7.2vw, 104px);
+}
+.cover {
+  position: relative;
+}
+.cover span {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: #fff9e9;
+  color: #163e37;
+  border-radius: 22px;
+  padding: 7px 13px;
+  font-size: 14px;
+}
+.portrait {
+  background: url(people.jpg) 0 0/400% 200%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+}
+.profile .portrait {
+  margin-bottom: 16px;
+}
+.elena {
+  background: url(../../public-health/people.jpg) 66.6667% 0/400% 200%;
+}
+.voice,
+.mini {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.voice {
+  background: #fcf0df;
+  padding: 16px;
+  border-radius: 14px;
+}
+.voice .portrait,
+.mini .portrait {
+  width: 82px;
+  flex: none;
+}
+blockquote {
+  font: 23px/1.25 Georgia;
+  margin: 6px 0;
+}
+aside p {
+  font-size: 16px;
+}
+.shift {
+  margin-bottom: 22px;
+}
+.shift h2 {
+  font-size: clamp(34px, 4vw, 50px);
+}
+.shift aside {
+  border-right: 1px solid var(--border);
+  padding-right: 22px;
+}
+.shift aside .portrait {
+  margin-bottom: 14px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.duo article {
+  margin-top: 12px;
+}
+select,
+details {
+  font: inherit;
+  background: white;
+  color: var(--green);
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin: 6px 0;
+  width: 100%;
+}
+select,
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.external {
+  display: inline-block;
+  background: #e2ede8;
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin: 6px 0;
+  font-weight: 600;
+}
+.external:hover {
+  background: var(--lime);
+}
+li {
+  padding: 7px;
+}
+#cards .answer {
+  margin: 6px 0;
+}
+@media (max-width: 760px) {
+  .opening,
+  .duo,
+  .shift {
+    display: block;
+  }
+  .cover {
+    margin-top: 20px;
+  }
+  .shift aside {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    border: none;
+    padding: 0;
+    gap: 12px;
+  }
+  .shift aside p {
+    grid-column: 1/-1;
+    margin: 0 0 12px;
+  }
+  .shift aside img {
+    width: 140px;
+  }
+  .voice {
+    display: block;
+  }
+  .voice .portrait {
+    float: left;
+    width: 60px;
+    margin-right: 12px;
+  }
+  nav a {
+    font-size: 12px;
+  }
+  nav {
+    gap: 9px;
+  }
+}
+@media print {
+  header,
+  footer,
+  button,
+  .links,
+  .btn,
+  .plain {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  main {
+    margin: 0 auto;
+  }
+  article,
+  section {
+    break-inside: avoid;
+  }
+  a.external:after {
+    content: " " attr(href);
+    font-weight: 400;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .shift {
+    display: grid;
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "title": "First through the door",
+  "framework": "Adult IITT practice",
+  "sources": [
+    [
+      "WHO · Interagency Integrated Triage Tool",
+      "https://www.who.int/tools/triage"
+    ],
+    [
+      "IITT · Routine triage, age 12 and over",
+      "https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/csy/iitt/triage-and-treatment_adult.pdf?sfvrsn=b774d2c7_1"
+    ],
+    [
+      "CDC · Standard precautions",
+      "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html"
+    ]
+  ],
+  "cases": [
+    {
+      "name": "Lily Foster",
+      "age": 27,
+      "reason": "Itchy skin",
+      "arrival": "Talking easily, dry patches on both elbows.",
+      "quote": "I have a job interview tomorrow. Is there something I can put on this?",
+      "history": "Similar eczema every winter. Unchanged for three weeks. No new medication, fever, rapid spread or peeling.",
+      "exam": "Dry localized plaques. No mucosal involvement, swelling or breathing difficulty.",
+      "context": "Her clinic closed before her shift ended. She wants help finding evening appointments.",
+      "v": [118, 74, 74, 15, 99, 36.7],
+      "level": 2,
+      "why": "A longstanding localized rash without systemic symptoms or rapid progression has no identified red or yellow sign.",
+      "watch": "New swelling, breathing difficulty, spreading rash or fever."
+    },
+    {
+      "name": "Marcus Bell",
+      "age": 52,
+      "reason": "Unable to catch breath",
+      "arrival": "Gasping, using neck muscles, can only say one word at a time.",
+      "quote": "Air… please…",
+      "history": "Partner reports asthma, worsening despite his usual inhaler. A prior attack required intensive care.",
+      "exam": "Very little air movement. Exhausted, with visible accessory muscle use.",
+      "context": "His partner can supply medication information while the team responds.",
+      "v": [146, 88, 132, 36, 85, 37.1],
+      "level": 0,
+      "why": "Inability to speak normally and accessory muscle use signal respiratory distress. Activate resuscitation on sight.",
+      "watch": "Continuous team assessment of airway, breathing and alertness."
+    },
+    {
+      "name": "Mei Lin",
+      "age": 68,
+      "reason": "Fell at the market",
+      "arrival": "Seated, alert and pale. A friend supports her arm.",
+      "quote": "I was standing in line. Next thing I knew I was on the floor.",
+      "history": "Brief loss of consciousness witnessed ten minutes ago. Hypertension. No chest pain, head strike or ongoing confusion.",
+      "exam": "Alert with a regular pulse, normal speech and no visible injury.",
+      "context": "She prefers Mandarin for detailed questions. Arrange qualified interpretation and assisted mobility.",
+      "v": [114, 70, 86, 16, 98, 36.5],
+      "level": 1,
+      "why": "Recent fainting warrants urgent evaluation even after apparent recovery. A reassuring pulse does not establish a benign cause.",
+      "watch": "Recurrent loss of consciousness, chest pain or circulation changes."
+    },
+    {
+      "name": "Luis Vega",
+      "age": 43,
+      "reason": "Cut forearm",
+      "arrival": "Walks in holding a dressing. A small spot of blood is spreading slowly.",
+      "quote": "I caught my arm on a shelf. My fingers still move.",
+      "history": "Injury 20 minutes ago. No anticoagulants. Unsure of tetanus history.",
+      "exam": "Slow ongoing bleeding. Hand warm with full sensation, palpable pulse and normal capillary refill.",
+      "context": "He fears losing wages. A coworker offers to call the supervisor with permission.",
+      "v": [126, 78, 90, 17, 99, 36.8],
+      "level": 1,
+      "why": "Ongoing non-heavy bleeding after injury warrants urgent care and observation. Use blood exposure precautions.",
+      "watch": "Rapidly soaking dressings, pallor or a weak fast pulse.",
+      "change": {
+        "arrival": "Blood is now soaking through dressings rapidly. He feels faint.",
+        "exam": "Heavy bleeding, cool skin, weak rapid pulse. Capillary refill four seconds.",
+        "v": [86, 52, 128, 26, 96, 36.2],
+        "level": 0,
+        "why": "Heavy bleeding and impaired perfusion now require immediate resuscitation. The earlier category no longer applies.",
+        "watch": "Immediate hemorrhage response and continuous circulation assessment."
+      }
+    },
+    {
+      "name": "Nadia Cole",
+      "age": 32,
+      "reason": "Severe headache",
+      "arrival": "Holding her forehead. Her companion says she is 33 weeks pregnant.",
+      "quote": "The headache won’t stop. I’m seeing bright spots.",
+      "history": "New severe headache and visual changes. No history of migraine. First pregnancy.",
+      "exam": "Alert. Markedly elevated blood pressure on repeat measurement.",
+      "context": "Her partner has the antenatal record. Retrieve it in parallel with emergency obstetric notification.",
+      "v": [168, 112, 96, 19, 98, 37.0],
+      "level": 0,
+      "why": "Severe headache, visual symptoms and severe hypertension in pregnancy are emergency signs. Alert obstetric and emergency teams immediately.",
+      "watch": "Seizure, reduced responsiveness or worsening breathing."
+    },
+    {
+      "name": "Alan Price",
+      "age": 72,
+      "reason": "Painful wrist",
+      "arrival": "Cradles a visibly bent wrist after a ground-level trip.",
+      "quote": "I put my hand out to break the fall. It aches even when I keep still.",
+      "history": "No head impact, fainting or anticoagulant use. Pain 6/10. No other injuries reported.",
+      "exam": "Closed wrist deformity. Fingers warm, sensation intact, radial pulse present. No major swelling or bleeding.",
+      "context": "He uses a cane in that hand. Arrange support before he moves.",
+      "v": [138, 82, 88, 17, 98, 36.6],
+      "level": 1,
+      "why": "Visible acute deformity needs urgent evaluation. There are no current signs of a threatened limb.",
+      "watch": "New numbness, pallor, absent pulse or rapidly increasing swelling."
+    },
+    {
+      "name": "Evan Park",
+      "age": 24,
+      "reason": "Prescription question",
+      "arrival": "Comfortable and speaking normally. Carries an empty tube.",
+      "quote": "My acne cream ran out. I’m leaving town tomorrow.",
+      "history": "Stable acne, no new symptoms or medication reaction. Requests a routine refill only.",
+      "exam": "Mild facial acne. No spreading redness, swelling, fever or severe pain.",
+      "context": "His usual prescriber is away. He asks where to find an affordable clinic.",
+      "v": [116, 72, 70, 15, 99, 36.8],
+      "level": 2,
+      "why": "Routine refill request with no acute illness or danger signs. Access barriers deserve attention without changing physiologic priority.",
+      "watch": "New symptoms while waiting. Green still requires an appropriate clinical pathway."
+    },
+    {
+      "name": "Beth Morris",
+      "age": 46,
+      "reason": "Vomiting",
+      "arrival": "Alert with an emesis bag. Says she cannot keep water down.",
+      "quote": "Every sip comes right back up. Even ice chips.",
+      "history": "Eight hours of vomiting. No blood, severe pain, pregnancy or suspected ingestion. No known outbreak exposure.",
+      "exam": "Dry mouth, mild diffuse discomfort, warm hands, normal capillary refill. No confusion.",
+      "context": "She is a caregiver and needs help notifying a family member. Assess infection risk and follow local precautions.",
+      "v": [110, 68, 104, 19, 98, 37.4],
+      "level": 1,
+      "why": "Vomiting everything and inability to drink are urgent findings. Monitor for worsening perfusion.",
+      "watch": "Weak rapid pulse, confusion, delayed refill or bleeding."
+    },
+    {
+      "name": "Ruth Turner",
+      "age": 74,
+      "reason": "Lower abdominal pressure",
+      "arrival": "Restless, walking slowly, asks for the toilet again.",
+      "quote": "I’ve been trying all morning but nothing comes out.",
+      "history": "No urine for nine hours despite repeated attempts. New medication for bladder symptoms. Moderate discomfort.",
+      "exam": "Lower abdominal fullness and tenderness. Alert, no severe pain, fever or neurological symptoms.",
+      "context": "She is embarrassed to discuss bladder symptoms in the lobby. Offer a private space.",
+      "v": [142, 82, 94, 18, 97, 36.9],
+      "level": 1,
+      "why": "Acute inability to pass urine requires urgent assessment even when vital signs are stable.",
+      "watch": "Severe abdominal pain, altered alertness or circulation changes."
+    },
+    {
+      "name": "Noah Hill",
+      "age": 22,
+      "reason": "Wheezing",
+      "arrival": "Audible wheeze. Speaking in full sentences and walking unaided.",
+      "quote": "I’ve had this before, but my inhaler is at home.",
+      "history": "Known asthma. Mild tightness began after cleaning a dusty room. No throat swelling or choking.",
+      "exam": "Expiratory wheeze. Good air entry, no accessory muscle use or cyanosis.",
+      "context": "He shares a car and cannot easily get to a pharmacy. Ask about access before discharge planning.",
+      "v": [122, 76, 98, 21, 96, 36.7],
+      "level": 1,
+      "why": "Wheezing without respiratory distress is urgent. Breathing can change quickly.",
+      "watch": "Speech becoming difficult, new accessory muscle use or falling oxygen saturation.",
+      "change": {
+        "arrival": "He can now speak only two words at a time. His shoulders rise with every breath.",
+        "exam": "Marked accessory muscle use, reduced air movement and increasing fatigue.",
+        "v": [134, 80, 128, 34, 88, 36.8],
+        "level": 0,
+        "why": "Inability to speak normally and increased work of breathing now indicate respiratory distress. Escalate immediately.",
+        "watch": "Continuous assessment by the resuscitation team."
+      }
+    },
+    {
+      "name": "Priya Shah",
+      "age": 49,
+      "reason": "Sore heel",
+      "arrival": "Steady gait. Points to thick skin where her shoe rubs.",
+      "quote": "This spot catches on my shoe and hurts after long shifts.",
+      "history": "Unchanged for two months. Mild discomfort. No injury, fever, diabetes, numbness or new weakness.",
+      "exam": "Intact callused skin without wound, redness or drainage. Normal perfusion and sensation.",
+      "context": "She stands for work. She would like to discuss affordable footwear and follow-up.",
+      "v": [120, 74, 78, 16, 99, 36.9],
+      "level": 2,
+      "why": "Stable, mild chronic discomfort with intact skin and no danger signs fits the lower-acuity assessment pathway.",
+      "watch": "New severe pain, discoloration, spreading redness or systemic symptoms."
+    },
+    {
+      "name": "Raúl Díaz",
+      "age": 64,
+      "reason": "Indigestion",
+      "arrival": "Sweating, pressing a hand to his chest. Reports sudden severe pressure.",
+      "quote": "It feels like something heavy is sitting on my chest.",
+      "history": "Started 20 minutes ago during a walk. Pain 9/10 with nausea and jaw discomfort. Diabetes and hypertension.",
+      "exam": "Clammy, visibly distressed. Pulse palpable and regular. No injury.",
+      "context": "He thinks lunch caused it and wants an antacid. Explain why assessment cannot wait.",
+      "v": [146, 88, 102, 22, 97, 36.5],
+      "level": 0,
+      "why": "Severe acute chest pain after age 50 meets a red criterion. A benign label and normal oxygen saturation cannot exclude an emergency.",
+      "watch": "Immediate emergency assessment, cardiac evaluation and monitoring per local protocol."
+    }
+  ]
+}

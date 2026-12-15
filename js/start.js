@@ -1,6 +1,7 @@
 // All paths resolve relative to the HTML page, including on GitHub Pages project sites.
 const $ = (selector) => document.querySelector(selector);
 const routes = {
+  triage: "triage",
   eye: "daniel",
   cardio: "emi",
   ed: "maria",
@@ -46,6 +47,17 @@ async function start() {
     scenario.overrides[0].description =
       "You are the respiratory therapist covering the medical ward. Review the consult and meet Grace on level 3.";
     await loadScript("respiratory");
+  }
+  if (unit === "triage") {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "./css/triage.css";
+    document.head.append(css);
+    await loadScript("navigation");
+    await loadScript("triage");
+    startTriage();
+    document.body.inert = false;
+    return;
   }
   const environment = await readJSON(
     "./environments/" + scenario.environment + ".json",

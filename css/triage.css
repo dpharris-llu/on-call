@@ -1,0 +1,227 @@
+body.triage {
+  background: #0b1b22;
+}
+.triage main {
+  display: block;
+  min-height: 0;
+  overflow: visible;
+  background: none;
+  width: min(1320px, 94%);
+  margin: 0 auto;
+}
+.triage header {
+  border-bottom: 1px solid #30464e;
+}
+.triage nav,
+.triage footer label,
+.triage #toggle,
+.triage main:before {
+  display: none;
+}
+.triage h1 {
+  font-size: clamp(31px, 4vw, 52px);
+}
+.triage h2 {
+  font-size: 28px;
+}
+.triage p {
+  max-width: 70ch;
+  line-height: 1.48;
+  text-shadow: none;
+  margin: 8px 0 14px;
+}
+.triage a {
+  color: #a0e0db;
+}
+.triage button:focus-visible {
+  outline: 3px solid #ffba73;
+  outline-offset: 3px;
+}
+.banner {
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 38px);
+  background:
+    linear-gradient(90deg, #122931 10%, #122931e8 49%, #14272c55),
+    url(../assets/california/emergency.jpg) center 47% / cover;
+  margin: 20px 0;
+}
+.banner p {
+  max-width: 55ch;
+}
+.board {
+  display: grid;
+  grid-template-columns: minmax(330px, 42%) 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 16px;
+}
+.queue {
+  display: grid;
+  gap: 10px;
+}
+.triage .tile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  width: 100%;
+  background: #112933;
+  color: #f4f6f3;
+  padding: 12px;
+  border-color: #2d454e;
+}
+.triage .tile:hover,
+.triage .tile[aria-current="true"] {
+  border-color: #8ed9d3;
+  background: #1e4047;
+}
+.face {
+  display: block;
+  width: 80px;
+  flex: none;
+  aspect-ratio: 1;
+  background: url(../assets/california/triage.jpg);
+  background-size: 400% 300%;
+  border-radius: 11px;
+}
+.tile b {
+  display: block;
+  font-size: 17px;
+}
+.tile span span {
+  color: #c3d6db;
+  display: block;
+  margin-top: 4px;
+}
+.tile.done {
+  background: #0f2229;
+}
+.desk {
+  background: #142e38;
+  border: 1px solid #36535b;
+  padding: clamp(14px, 2vw, 25px);
+  border-radius: 16px;
+  min-width: 0;
+}
+.desk .face {
+  width: clamp(88px, 12vw, 150px);
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.triage .bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.triage .bar button {
+  flex: auto;
+}
+.triage .chosen {
+  background: #9edfd4;
+  color: #10252b;
+}
+.alertbox {
+  border-left: 3px solid #ffb56b;
+  background: #382e28;
+  padding: 12px;
+  margin: 12px 0;
+}
+.observed {
+  background: #0c2028;
+  padding: 13px;
+  border-radius: 9px;
+  margin: 12px 0;
+}
+.triage .levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 12px 0;
+}
+.levels button {
+  border-top: 4px solid var(--ink);
+  padding: 10px;
+  text-align: left;
+}
+.levels b {
+  display: block;
+  font-size: 16px;
+}
+.triage summary {
+  cursor: pointer;
+  color: #aee2e0;
+  padding: 10px 0;
+}
+.triage details p {
+  font-size: 15px;
+}
+.triage .answer {
+  padding: 12px;
+  background: #0a1e26;
+  margin-top: 12px;
+}
+.triage .urgent {
+  border-color: #fa9881;
+}
+.triage .sub {
+  font-size: 13px;
+  color: #bdd5d6;
+}
+.triage dialog {
+  width: min(650px, 96%);
+}
+@media (max-width: 810px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .queue {
+    grid-template-columns: 1fr 1fr;
+  }
+  .triage .tile {
+    display: block;
+    font-size: 13px;
+    padding: 10px;
+  }
+  .tile .face {
+    width: 44px;
+    float: left;
+    margin: 0 8px 4px 0;
+  }
+  .tile b {
+    font-size: 14px;
+  }
+  .tile span span {
+    clear: both;
+  }
+  .triage .levels button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .triage .levels b {
+    font-size: 14px;
+  }
+  .triage header div {
+    display: flex;
+    gap: 4px;
+  }
+  .triage header button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .person {
+    gap: 10px;
+  }
+  .desk h2 {
+    font-size: 23px;
+  }
+  .triage .banner {
+    margin: 10px 0;
+  }
+  .triage .bar button {
+    padding: 10px;
+  }
+}

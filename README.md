@@ -6,6 +6,7 @@ Fictional teaching simulations for discussion. Clinical and local faculty review
 
 | Link | Profession | Encounter |
 | --- | --- | --- |
+| [ER triage](https://dpharris-llu.github.io/on-call/?unit=triage) | Triage nurse | 12 adults in three groups with two reassessments |
 | [Emergency](https://dpharris-llu.github.io/on-call/?unit=ed) | Registered nurse | Maria Alvarez |
 | [Medical ward](https://dpharris-llu.github.io/on-call/?unit=ward) | Registered nurse | Leon Brooks |
 | [Emergency ophthalmology](https://dpharris-llu.github.io/on-call/?unit=eye) | Ophthalmologist | Daniel Reed |
@@ -14,6 +15,8 @@ Fictional teaching simulations for discussion. Clinical and local faculty review
 | [Blantyre ward](https://dpharris-llu.github.io/on-call/?unit=blantyre) | Registered nurse | Thandiwe Banda |
 
 Each link starts a separate browser session. The two Leon perspectives share the same patient background. Their decisions are independent.
+
+The triage exercise adapts the adult [Interagency Integrated Triage Tool](https://www.who.int/tools/triage) for three priority levels. It does not teach ESI. Run `python3 tests/triage.py` alongside the existing browser tests.
 
 ## Run locally
 

@@ -246,7 +246,8 @@ window.onresize = position;
 function units() {
   popup(`<small>On Call · Choose your profession</small><h2>Choose your shift</h2>
  <h3>Registered nurse</h3>
- <button class=case data-unit="ward" onclick="location.search='?unit=ward'"><small>07:00 · California · Room 312</small><b>Inpatient ward</b>A restless night</button>
+ <button class=case data-unit="triage" onclick="location.search='?unit=triage'"><small>California · 12 adult cases</small><b>Emergency triage</b>First through the door</button>
+ <button class=case data-unit="ward"  onclick="location.search='?unit=ward'"><small>07:00 · California · Room 312</small><b>Inpatient ward</b>A restless night</button>
  <button class=case data-unit="ed" onclick="location.search='?unit=ed'"><small>15:15 · California · Room 6</small><b>Emergency department</b>The afternoon shift</button>
  <button class=case data-unit="blantyre" onclick="location.search='?unit=blantyre'"><small>07:00 · Blantyre, Malawi · Bed 4</small><b>Inpatient ward</b>On my feet</button>
  <h3>Ophthalmologist</h3>

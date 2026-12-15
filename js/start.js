@@ -1,6 +1,7 @@
 // All paths resolve relative to the HTML page, including on GitHub Pages project sites.
 const $ = (selector) => document.querySelector(selector);
 const routes = {
+  eye: "daniel",
   cardio: "emi",
   ed: "maria",
   ward: "leon",
@@ -12,7 +13,7 @@ const unit = Object.hasOwn(routes, requested) ? requested : "ed";
 const cardio = unit === "cardio";
 const rt = unit === "rt";
 const bl = unit === "blantyre",
-  ward = unit !== "ed";
+  ward = unit !== "ed" && unit !== "eye";
 let scenario,
   pics,
   data,
@@ -73,7 +74,11 @@ async function start() {
   }
   await loadScript("navigation");
   if (cardio) await loadScript("cardiology");
-  await loadScript(ward ? "inpatient" : "emergency");
+  if (unit === "eye")
+    $("header span").textContent = "Ophthalmologist · Emergency";
+  await loadScript(
+    unit === "eye" ? "ophthalmology" : ward ? "inpatient" : "emergency",
+  );
   await loadScript("safety");
   render();
   document.body.inert = false;

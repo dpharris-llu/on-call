@@ -249,6 +249,8 @@ function units() {
  <button class=case data-unit="ward" onclick="location.search='?unit=ward'"><small>07:00 · California · Room 312</small><b>Inpatient ward</b>A restless night</button>
  <button class=case data-unit="ed" onclick="location.search='?unit=ed'"><small>15:15 · California · Room 6</small><b>Emergency department</b>The afternoon shift</button>
  <button class=case data-unit="blantyre" onclick="location.search='?unit=blantyre'"><small>07:00 · Blantyre, Malawi · Bed 4</small><b>Inpatient ward</b>On my feet</button>
+ <h3>Ophthalmologist</h3>
+ <button class=case data-unit="eye" onclick="location.search='?unit=eye'"><small>16:40 · California · Room 6</small><b>Emergency eye consult</b>At the edge of the page</button>
  <h3>Cardiologist</h3>
  <button class=case data-unit="cardio" onclick="location.search='?unit=cardio'"><small>09:00 · California · Room 314</small><b>Cardiology consult</b>Halfway up the stairs</button>
  <h3>Respiratory therapist</h3>

@@ -1,0 +1,188 @@
+{
+  "environment": "california",
+  "images": ["emergency", "daniel", "emergency-map"],
+  "identity": "Daniel Reed · 8 April 1967",
+  "doorCue": "Daniel is sitting upright, occasionally covering one eye.",
+  "overrides": {
+    "0": {
+      "level": "World",
+      "title": "At the edge of the page",
+      "description": "You are the on-call ophthalmologist. The emergency team is requesting an urgent eye consult.",
+      "destination": "Southern California",
+      "point": [44, 48],
+      "extra": [
+        "Assignment",
+        "Meet Denise at the emergency nurses’ station for the referral."
+      ],
+      "observations": [
+        [
+          29,
+          39,
+          "Pacific Ocean",
+          "Marine air moderates coastal temperatures. Inland areas can stay much hotter."
+        ],
+        [
+          57,
+          33,
+          "North America",
+          "The assignment is in the United States. Insurance coverage and access to care vary. Ask about the patient’s experience."
+        ],
+        [
+          51,
+          70,
+          "Local time",
+          "The valley follows Pacific time. Sunset is after 8 PM today."
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "level": "Department",
+      "title": "Emergency department",
+      "description": "Denise has the emergency referral for Room 6. Ask what changed.",
+      "destination": "Denise · Handoff",
+      "point": [19, 42],
+      "extra": [
+        "Referral",
+        "Daniel Reed, 58. Sudden visual change today while reading. No imaging yet. Urgent ophthalmology assessment requested."
+      ],
+      "observations": [
+        [
+          51,
+          37,
+          "Physician",
+          "“Let me know right away if anyone needs urgent reassessment.”"
+        ],
+        [
+          32,
+          31,
+          "Station computer",
+          "Daniel Reed, 58. Sudden visual change today while reading. No imaging yet. Urgent ophthalmology assessment requested."
+        ],
+        [
+          48,
+          60,
+          "Corridor",
+          "The evening cleaning crew is testing a new floor polish."
+        ]
+      ]
+    },
+    {
+      "level": "Room",
+      "title": "Room 6",
+      "description": "Daniel looks toward you. A pair of glasses rests beside the bed. The portrait is illustrative. Use the examination tools for clinical findings.",
+      "destination": "Meet Daniel",
+      "point": [25, 40],
+      "extra": [
+        "Chart",
+        "Daniel Reed, 58. Sudden visual change today while reading. No imaging yet. Urgent ophthalmology assessment requested."
+      ],
+      "observations": [
+        [
+          26,
+          20,
+          "Expression",
+          "He looks concerned and keeps glancing toward the window."
+        ],
+        [
+          74,
+          58,
+          "Glasses",
+          "A prescription alone cannot explain an abrupt change."
+        ],
+        [59, 27, "Curtain", "The curtain can be drawn for privacy."]
+      ]
+    },
+    {
+      "level": "Patient",
+      "title": "Daniel Reed",
+      "description": "",
+      "destination": "",
+      "point": [0, 0],
+      "extra": ["", ""],
+      "observations": [
+        [27, 19, "Demeanor", "Daniel pauses before answering."],
+        [48, 47, "Posture", "He sits upright and looks toward your voice."],
+        [72, 61, "Tray", "His glasses are within reach."]
+      ]
+    }
+  ],
+  "history": {
+    "onset": [
+      "What changed, and when?",
+      "“I saw flashes and a shower of dots around lunch. An hour ago a dark patch appeared at the bottom of the page. It’s spreading.”"
+    ],
+    "side": [
+      "Cover each eye in turn. What do you notice?",
+      "“Only the right eye. The left is clear. I can still read straight ahead.”"
+    ],
+    "risk": [
+      "Any pain, injuries, previous eye trouble or surgery?",
+      "“No pain or injury. No operations. I’ve worn strong distance glasses since school.” Chart confirms high myopia."
+    ],
+    "family": [
+      "Has anyone in your family had serious eye trouble?",
+      "“My brother needed emergency surgery for a torn retina.”"
+    ],
+    "listen": [
+      "You seem concerned. What are you thinking about?",
+      "“I teach music and I need to read scores. I drove here alone. How am I going to get home?”"
+    ],
+    "ride": [
+      "May we contact someone and help arrange transport?",
+      "“Please call my partner, Alex.” With consent, the team contacts Alex. Daniel agrees not to drive. Urgent care continues.",
+      "listen"
+    ],
+    "explain": [
+      "The light-sensitive lining in your right eye is lifting. The center is still attached. We need a retina surgeon urgently to protect your sight. What questions do you have?",
+      "“Will I get all my vision back?”",
+      "diagnosis"
+    ],
+    "prognosis": [
+      "I can’t promise a particular outcome. We’re acting now to protect your remaining vision. What will you tell Alex?",
+      "“I need specialist care now, even though I can still read.”",
+      "explain"
+    ]
+  },
+  "exam": {
+    "acuity": [
+      "Corrected acuity",
+      "With correction, right eye 20/25 and left eye 20/20."
+    ],
+    "field": [
+      "Confrontation fields",
+      "Each eye tested separately. Right eye has an inferior field defect. Left field is full."
+    ],
+    "pupils": [
+      "Pupils and anterior exam",
+      "Before dilation, pupils react without an evident relative afferent defect. Anterior segments are quiet. Dilation precautions reviewed."
+    ],
+    "fundus": [
+      "Dilated retinal exam",
+      "With consent, dilated indirect examination shows an elevated, corrugated superior retina with subretinal fluid and a horseshoe tear in the right eye. Fluid approaches the macula. The fovea remains attached. Left retina attached."
+    ],
+    "oct": [
+      "Review available macular OCT",
+      "The right fovea remains attached. This supplemental finding does not delay the urgent referral."
+    ],
+    "page": [
+      "Page retina now",
+      "The on-call retinal surgeon responds immediately. Give the urgent findings and agree on disposition."
+    ]
+  },
+  "sources": [
+    [
+      "National Eye Institute · Symptoms, emergency action and dilated examination",
+      "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinal-detachment"
+    ],
+    [
+      "American Society of Retina Specialists · Tears, risk factors, OCT and repair",
+      "https://www.asrs.org/patients/retinal-diseases/6/retinal-detachment"
+    ],
+    [
+      "American Family Physician · Eye Emergencies, assessment and referral",
+      "https://www.aafp.org/pubs/afp/issues/2020/1101/p539.html"
+    ]
+  ]
+}

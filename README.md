@@ -1,6 +1,8 @@
 # On Call
 
 [Choose a shift](https://dpharris-llu.github.io/on-call/)
+[A Day in the Life of…](https://dpharris-llu.github.io/on-call/careers/) is a standalone career discovery game. The careers directory can be published at any static web root.
+
 [Public Health Practice](https://dpharris-llu.github.io/on-call/public-health/) starts The Missing Inhalers, a fictional community assessment. Model assumptions appear in the debrief.
 
 [Clinical Training Center](https://dpharris-llu.github.io/on-call/training/) is independent of clinical shifts. The first module includes 12 medical terminology lessons. Progress is local to the browser. Run `python3 tests/training.py` with the server running.

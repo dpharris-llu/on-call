@@ -75,14 +75,14 @@ function startVisit() {
 }
 function speak(n) {
   let audio = $("voice");
-  audio.src = "chen" + n + ".mp3";
+  audio.src = "chen" + n + ".mp3?v=kokoro1";
   audio.play().catch(() => {});
 }
 function sessionScene() {
   let { stage: s, log, asked, ready, miss } = visit;
   let media =
     s === 3
-      ? '<video controls playsinline preload="metadata" src="oxygen.mp4" aria-label="Oxygen transport with narration and open captions"></video>'
+      ? '<video controls playsinline preload="metadata" src="oxygen.mp4?v=kokoro1" aria-label="Oxygen transport with narration and open captions"></video>'
       : s === 1
         ? film(0)
         : s === 2
@@ -119,7 +119,7 @@ function sessionScene() {
                   .join("")
           }${s === 0 && asked.length ? btn("Review blood film →", "advanceVisit()", "gold") : ready ? btn(["", "Review labs →", "Visit the whiteboard →", "Finish rounds →"][k], "advanceVisit()", "gold") : ""}`;
   $("page").innerHTML =
-    `<div class=row><small>Teaching rounds　/　${s + 1} of 6</small><span class=push>${["Consultation", "Microscope", "Laboratory", "Whiteboard", "Teach-back", "Debrief"][s]}</span></div><div class=rounds><article>${media}${s === 1 ? '<p>Teaching film · Ed Uthman · <a href="#sources">Source & license</a></p>' : ""}${s !== 3 && s !== 5 ? '<audio id=voice controls preload=none src="chen' + [0, 6, 7, 0, 8][s] + '.mp3"></audio>' : ""}<div id=transcript role=log aria-label="Visit transcript">${log.map(([name, t]) => `<p><strong>${name}</strong>　${t}</p>`).join("")}</div></article><div class=choices><small>${s === 5 ? "Dr. Chen" : "Your turn"}</small>${menu}</div></div><p>Fictional encounter · Scripted dialogue · Synthetic narration · AI-generated portrait</p>`;
+    `<div class=row><small>Teaching rounds　/　${s + 1} of 6</small><span class=push>${["Consultation", "Microscope", "Laboratory", "Whiteboard", "Teach-back", "Debrief"][s]}</span></div><div class=rounds><article>${media}${s === 1 ? '<p>Teaching film · Ed Uthman · <a href="#sources">Source & license</a></p>' : ""}${s !== 3 && s !== 5 ? '<audio id=voice controls preload=none src="chen' + [0, 6, 7, 0, 8][s] + '.mp3?v=kokoro1"></audio>' : ""}<div id=transcript role=log aria-label="Visit transcript">${log.map(([name, t]) => `<p><strong>${name}</strong>　${t}</p>`).join("")}</div></article><div class=choices><small>${s === 5 ? "Dr. Chen" : "Your turn"}</small>${menu}</div></div><p>Fictional encounter · Scripted dialogue · Synthetic narration by Kokoro (af_heart) · AI-generated portrait</p>`;
   $("transcript").scrollTop = $("transcript").scrollHeight;
 }
 function respond(i) {

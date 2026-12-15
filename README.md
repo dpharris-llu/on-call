@@ -1,1 +1,31 @@
-# on-call
+# On Call
+
+[Choose a shift](https://dpharris-llu.github.io/on-call/)
+
+Fictional teaching simulations for discussion. Clinical and local faculty review is pending. The cases and feedback are public. Do not enter patient or student records.
+
+| Link | Profession | Encounter |
+| --- | --- | --- |
+| [Emergency](https://dpharris-llu.github.io/on-call/?unit=ed) | Registered nurse | Maria Alvarez |
+| [Medical ward](https://dpharris-llu.github.io/on-call/?unit=ward) | Registered nurse | Leon Brooks |
+| [Medical ward consult](https://dpharris-llu.github.io/on-call/?unit=rt) | Respiratory therapist | Leon Brooks |
+| [Blantyre ward](https://dpharris-llu.github.io/on-call/?unit=blantyre) | Registered nurse | Thandiwe Banda |
+
+Each link starts a separate browser session. The two Leon perspectives share the same patient background. Their decisions are independent.
+
+## Run locally
+
+From the repository root run `python3 -m http.server 8093 --bind 127.0.0.1` and visit http://127.0.0.1:8093/. The browser fetches JSON and JPEG files over HTTP. Opening index.html from the filesystem will not work.
+
+With Python Playwright and Chromium installed, run `python3 tests/play.py` while the local server is running. Set GAME_URL to test another host with a trailing slash. The test plays every assignment at two viewport widths and checks the image decoders.
+
+## Edit and deploy
+
+GitHub Pages serves the root of main. No bundler, API or secrets are required. Serve the same static directory tree on another host to migrate.
+
+- index.html contains the page structure. CSS lives in css/game.css.
+- js/start.js resolves unit names, loads the selected JSON and installs the shared navigation and safety scripts. js/emergency.js and js/inpatient.js handle different encounter types. js/respiratory.js supplies additional choices and feedback for respiratory therapy.
+- environments/ contains regional scenes. Each scene has a destination, coordinates in image percentages, and optional observations. scenarios/ contains patient scenes and dialogue. respiratory.json overlays Leon’s case for the consult.
+- assets/ holds individual JPEGs. To change one picture, replace its file and check the hotspot coordinates. Image paths resolve relative to the site root via js/start.js.
+
+Keep sequential changes to scripts and their JSON in one release. After deployment confirm the Pages build succeeded and use the public links above. To roll back, revert the release commit on main and verify the Pages build again.

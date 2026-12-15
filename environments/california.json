@@ -1,0 +1,129 @@
+{
+  "images": ["world", "region", "community", "hospital"],
+  "scenes": [
+    {
+      "level": "World",
+      "title": "The afternoon shift",
+      "description": "You’re the incoming emergency nurse. Open Assignment for your brief, then follow the route to Denise at the nurses’ station.",
+      "destination": "Southern California",
+      "point": [44, 48],
+      "extra": [
+        "Assignment",
+        "You’re joining the emergency nursing team at Arroyo Valley Medical Center. Explore each location or use the route above to revisit it."
+      ],
+      "observations": [
+        [
+          29,
+          39,
+          "Pacific Ocean",
+          "Marine air moderates coastal temperatures. Inland areas can stay much hotter."
+        ],
+        [
+          57,
+          33,
+          "North America",
+          "The assignment is in the United States. Insurance coverage and access to care vary. Ask about the patient’s experience."
+        ],
+        [
+          51,
+          70,
+          "Local time",
+          "The valley follows Pacific time. Sunset is after 8 PM today."
+        ]
+      ]
+    },
+    {
+      "level": "Region",
+      "title": "Inland Southern California",
+      "description": "A heat wave settles over the valley. A freeway links warehouses, agricultural land and residential neighborhoods.",
+      "destination": "Arroyo Valley",
+      "point": [53, 46],
+      "extra": [
+        "Heat advisory",
+        "Temperatures are expected to reach 110°F. Libraries are operating as cooling centers. Heat exposure is one possibility to ask about."
+      ],
+      "observations": [
+        [
+          25,
+          35,
+          "Mountain ridge",
+          "A weekend hiking festival has moved to the north side of the range."
+        ],
+        [
+          67,
+          48,
+          "Freeway",
+          "The freight corridor runs through a cluster of distribution centers. Some warehouses lack air conditioning."
+        ],
+        [
+          33,
+          57,
+          "Farm roads",
+          "A produce stand near the fields sells peaches on Saturdays."
+        ]
+      ]
+    },
+    {
+      "level": "Community",
+      "title": "Arroyo Valley",
+      "description": "The medical center serves the town and outlying farms. Many families depend on a single bus route to reach it.",
+      "destination": "Medical center",
+      "point": [56, 48],
+      "extra": [
+        "Bus schedule",
+        "Route 7 stops outside the emergency entrance. The last bus leaves at 6:30 PM."
+      ],
+      "observations": [
+        [
+          25,
+          38,
+          "Neighborhood",
+          "The community center offers respite care for family caregivers. Places must be booked ahead."
+        ],
+        [
+          75,
+          39,
+          "East wing",
+          "The hospital opened its new administration offices in May."
+        ],
+        [
+          36,
+          69,
+          "Bus stop",
+          "Route 7 stops outside the emergency entrance. The last bus leaves at 6:30 PM."
+        ]
+      ]
+    },
+    {
+      "level": "Institution",
+      "title": "Arroyo Valley Medical Center",
+      "description": "A volunteer directs visitors toward the emergency entrance. The ride desk is just inside.",
+      "destination": "Enter emergency",
+      "point": [59, 58],
+      "extra": [
+        "Ride desk",
+        "Social work can check for a ride for two. Availability needs confirmation."
+      ],
+      "observations": [
+        [
+          20,
+          43,
+          "Palm trees",
+          "The grounds crew finished pruning the entrance palms yesterday."
+        ],
+        [
+          38,
+          66,
+          "Volunteer",
+          "“We can arrange interpretation. Ask each person which language they prefer.”"
+        ],
+        [
+          75,
+          43,
+          "Reception",
+          "The ride desk closes at 5 PM. After hours, the social worker handles transportation requests."
+        ]
+      ]
+    }
+  ]
+}

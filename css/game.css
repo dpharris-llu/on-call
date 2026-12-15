@@ -1,0 +1,429 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #08161b;
+  color: #fffaf0;
+  font: 16px/1.45 system-ui;
+}
+header,
+footer,
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  padding: 12px 4%;
+}
+strong {
+  font: bold 27px Georgia;
+}
+em,
+small {
+  color: #ffce90;
+  font-style: normal;
+}
+small {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+button,
+select {
+  padding: 10px 14px;
+  color: inherit;
+  background: #11262cee;
+  border: 1px solid #ffffff40;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:hover,
+button:focus-visible,
+.go {
+  color: #12232a;
+  background: #ffd199;
+}
+button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+nav {
+  padding: 0 4%;
+  background: #102228;
+  gap: 0;
+}
+nav button {
+  flex: auto;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+}
+nav [aria-current="true"] {
+  border-color: #ffc084;
+  color: #ffc084;
+}
+main {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  min-height: max(590px, calc(100svh - 177px));
+  background: black;
+  overflow: hidden;
+}
+#view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+main:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 46%, #030e14ec);
+  z-index: -1;
+}
+main.world #view {
+  object-fit: contain;
+}
+section {
+  align-self: end;
+  padding: 3% 5%;
+  width: min(640px, 100%);
+}
+h1,
+h2 {
+  font: normal clamp(36px, 4vw, 68px)/1 Georgia;
+  margin: 10px 0;
+}
+h2 {
+  font-size: 30px;
+}
+p {
+  margin: 10px 0 20px;
+  max-width: 52ch;
+  text-shadow: 0 1px 5px black;
+}
+.go {
+  font-weight: 650;
+  padding: 13px 19px;
+}
+#pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 30px;
+  white-space: nowrap;
+  box-shadow: 0 3px 22px #0006;
+}
+#pin:before {
+  content: "◉  ";
+  color: #ffb864;
+}
+#map {
+  position: absolute;
+  right: 2%;
+  top: 4%;
+  width: min(340px, 36%);
+  background: #08272a;
+  border: 1px solid #ffffff55;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 36px #0006;
+}
+#map.large {
+  width: min(620px, 94%);
+}
+#map .row {
+  padding: 8px 12px;
+}
+#map button {
+  font-size: 13px;
+  padding: 6px 9px;
+}
+#plan {
+  position: relative;
+}
+#plan img {
+  width: 100%;
+  display: block;
+}
+#plan button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+footer {
+  font-size: 13px;
+  color: #adbfbe;
+}
+dialog {
+  background: #10262c;
+  color: white;
+  border: 1px solid #496064;
+  border-radius: 16px;
+  width: min(530px, 96%);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #030b0faf;
+}
+dialog button {
+  margin: 4px;
+}
+li {
+  margin-bottom: 12px;
+}
+#questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.talk section {
+  background: #07181ee8;
+  align-self: center;
+  justify-self: end;
+  margin: 2%;
+  width: min(440px, 44%);
+  padding: 24px;
+  border-radius: 18px;
+}
+.talk h1 {
+  font-size: 36px;
+}
+.talk #view {
+  object-position: 25% 40%;
+}
+#map[hidden],
+#pin[hidden] {
+  display: none;
+}
+@media (min-width: 801px) {
+  .talk #map {
+    left: 2%;
+    top: auto;
+    bottom: 2%;
+  }
+  .talk #map.large {
+    width: 48%;
+  }
+}
+@media (max-width: 800px) {
+  header {
+    font-size: 12px;
+  }
+  strong {
+    font-size: 22px;
+  }
+  header button,
+  select {
+    font-size: 12px;
+    padding: 8px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  main {
+    display: block;
+    min-height: 0;
+    background: #061116;
+  }
+  #view,
+  .talk #view {
+    position: relative;
+    height: auto;
+    display: block;
+  }
+  main:before {
+    display: none;
+  }
+  section,
+  .talk section {
+    padding: 22px;
+    width: 100%;
+    margin: 0;
+  }
+  #map,
+  #map.large {
+    position: relative;
+    inset: auto;
+    width: min(100%, 460px);
+    margin: auto;
+  }
+  #pin {
+    font-size: 12px;
+    padding: 6px;
+  }
+  footer {
+    gap: 14px;
+  }
+}
+
+.talk section {
+  width: min(530px, 48%);
+  padding: 18px;
+  background: #071a21f5;
+}
+.talk h1 {
+  font-size: 30px;
+}
+.talk p {
+  margin: 8px 0;
+}
+.talk button {
+  padding: 8px 10px;
+}
+.talk .tools {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.tools button {
+  font-size: 13px;
+}
+.tools [aria-pressed="true"] {
+  color: #10252b;
+  background: #95decf;
+}
+.option {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 5px 0;
+  background: #1a3540;
+}
+.option span {
+  display: block;
+  color: #a5e0d6;
+  font-size: 12px;
+}
+.option:hover span,
+.option:focus span {
+  color: #18303b;
+}
+.cue {
+  color: #b8d2d7;
+  font: italic 15px Georgia;
+}
+.say {
+  font: 21px/1.26 Georgia;
+}
+.clinical {
+  border-block: 1px solid #ffffff33;
+  padding: 7px 0;
+  margin: 8px 0;
+}
+.talk .clinical button {
+  color: #ffe1b7;
+  border-color: #e1b37888;
+}
+.clinical button:hover {
+  color: #12232a;
+}
+.talk summary {
+  cursor: pointer;
+}
+dialog li {
+  font-size: 15px;
+}
+@media (max-width: 800px) {
+  .talk section {
+    width: 100%;
+  }
+  .talk #view {
+    max-height: 30vh;
+    object-position: 30% 30%;
+  }
+  .talk .dot {
+    display: none;
+  }
+}
+
+.dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #092c35cf;
+  box-shadow:
+    0 0 0 5px #ffffff40,
+    0 2px 9px #0009;
+  border: 2px solid white;
+  font-weight: bold;
+}
+.dot.done {
+  background: #395654;
+}
+.dot:hover {
+  background: #ffc583;
+}
+.talk .dot {
+  z-index: 1;
+}
+#examine {
+  margin-top: 10px;
+}
+#examine button {
+  margin: 2px;
+  font-size: 13px;
+}
+@media (min-width: 801px) {
+  .talk .dot {
+    display: block;
+  }
+  .talk section {
+    z-index: 2;
+  }
+  .talk #map {
+    z-index: 3;
+  }
+}
+
+#paper label {
+  display: block;
+  padding: 8px;
+  border-bottom: 1px solid #ffffff26;
+}
+#paper input {
+  accent-color: #fcc584;
+  width: 17px;
+  height: 17px;
+}
+dialog {
+  max-height: 92dvh;
+}
+#paper .case {
+  width: 96%;
+  display: block;
+  text-align: left;
+  padding: 18px;
+  margin: 10px auto;
+}
+#paper .case b {
+  font: 24px Georgia;
+  display: block;
+}
+#paper .case:hover {
+  background: #22434c;
+  color: white;
+}
+#paper p {
+  margin: 9px 0;
+}
+#paper [role="status"] {
+  color: #ffcc8d;
+}

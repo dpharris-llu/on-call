@@ -1,0 +1,234 @@
+{
+  "wardLine": "“I barely slept. I just can’t get comfortable lying down.”",
+  "actions": {
+    "vitals": [
+      "Assess vital signs",
+      "Respirations 28/min, SpO₂ 89% on room air, pulse 108, BP 154/88, temperature 37.1°C. New deterioration."
+    ],
+    "exam": [
+      "Focused assessment",
+      "Breathing is labored. You hear bilateral basal crackles and observe swelling at both ankles."
+    ],
+    "trend": [
+      "Review overnight trends",
+      "Yesterday 81.2 kg, today 83.3 kg on the same scale. Recorded fluid balance +1.7 L. Overnight SpO₂ was 96% on room air."
+    ],
+    "team": [
+      "Urgent bedside review",
+      "You activate the urgent response team for worsening breathing. Stay with Leon. The team joins you."
+    ],
+    "support": [
+      "Support breathing",
+      "You help Leon sit upright, stay with him and monitor his breathing while coordinating care."
+    ],
+    "update": [
+      "Report findings to team",
+      "You report the respiratory change and findings. The team evaluates possible fluid overload and starts ordered care under ward protocol."
+    ],
+    "repeat": [
+      "Reassess after care",
+      "After team care, respirations 21/min, SpO₂ 95% on prescribed oxygen. Leon feels less breathless. Continued close observation is required."
+    ],
+    "consult": [
+      "Contact pharmacy",
+      "With permission you request a medication access review. Pharmacy follow-up is pending."
+    ]
+  },
+  "questions": [
+    [
+      "change",
+      "Explore",
+      "When did your breathing change?",
+      "“Around midnight. It got easier sitting up.”"
+    ],
+    [
+      "reflect",
+      "Connect",
+      "That sounds frightening. I’m staying with you.",
+      "“Thank you. I didn’t want to bother anyone.”"
+    ],
+    [
+      "family",
+      "Permission",
+      "Who would you like involved?",
+      "“My sister Ruth. Please ask me before you call her.”"
+    ],
+    [
+      "history",
+      "History",
+      "Have you felt this way before?",
+      "“Yes, when I was in hospital for my heart last winter.”"
+    ],
+    [
+      "meds",
+      "History",
+      "How have things been with your medicines at home?",
+      "“I ran out of my water pills two days before I came in.”"
+    ],
+    [
+      "barrier",
+      "Explore",
+      "What made it hard to refill them?",
+      "“My pharmacy closed. The new place takes two buses, and I don’t drive.”",
+      "meds"
+    ],
+    [
+      "consent",
+      "Permission",
+      "May I ask the pharmacist about delivery?",
+      "“Yes, please. I’d like to know what it costs.”",
+      "barrier"
+    ],
+    [
+      "home",
+      "Explore",
+      "What would you like to get back to?",
+      "“I teach chess at the library on Thursdays. Those kids keep me on my toes.”"
+    ],
+    [
+      "quiet",
+      "Listen",
+      "Give Leon a moment to catch his breath.",
+      "He nods and rests quietly."
+    ],
+    [
+      "kin",
+      "History",
+      "Any heart problems in your family?",
+      "“My dad had heart failure too.”"
+    ]
+  ],
+  "environment": "california",
+  "images": ["ward", "leon", "ward-map"],
+  "scenes": [
+    {
+      "level": "Ward",
+      "title": "Medical ward",
+      "description": "Grace is finishing the night shift. Receive her report before taking responsibility for Room 312.",
+      "destination": "Meet Grace",
+      "point": [21, 42],
+      "extra": ["Handoff", ""],
+      "observations": [
+        [20, 34, "Grace", "“He says he slept sitting up.”"],
+        [38, 48, "Workstation", ""],
+        [70, 38, "Corridor", "Visitors use the east elevators."]
+      ]
+    },
+    {
+      "level": "Room",
+      "title": "Room 312",
+      "description": "Leon is sitting upright. Start with a safety check and assess his breathing.",
+      "destination": "Approach Leon",
+      "point": [23, 37],
+      "extra": [
+        "Chart",
+        "Heart failure, hypertension. Admitted yesterday. Last night SpO₂ 96% on room air. Home medicines include a loop diuretic."
+      ],
+      "observations": [
+        [20, 25, "Posture", "Leon sits upright against the pillows."],
+        [
+          66,
+          57,
+          "Water",
+          "A jug sits beside the bed. Check the fluid record before drawing conclusions."
+        ],
+        [85, 29, "Window", "The courtyard faces east."]
+      ]
+    },
+    {
+      "level": "Patient",
+      "title": "Leon Brooks",
+      "description": "",
+      "destination": "",
+      "point": [0, 0],
+      "extra": ["", ""],
+      "observations": [
+        [19, 21, "Expression", "Leon looks tired. Ask how he feels."],
+        [29, 42, "Breathing", "Listen for pauses between words."],
+        [38, 60, "Hands", "His hands rest on the blanket."]
+      ]
+    }
+  ],
+  "overrides": {
+    "0": {
+      "level": "World",
+      "title": "The afternoon shift",
+      "description": "Morning shift on the medical ward. Review your assignment and meet Grace on level 3.",
+      "destination": "Southern California",
+      "point": [44, 48],
+      "extra": [
+        "Assignment",
+        "Arroyo Valley Medical Center · Medical ward, level 3."
+      ],
+      "observations": [
+        [
+          29,
+          39,
+          "Pacific Ocean",
+          "Marine air moderates coastal temperatures. Inland areas can stay much hotter."
+        ],
+        [
+          57,
+          33,
+          "North America",
+          "The assignment is in the United States. Insurance coverage and access to care vary. Ask about the patient’s experience."
+        ],
+        [
+          51,
+          70,
+          "Local time",
+          "The valley follows Pacific time. Sunset is after 8 PM today."
+        ]
+      ]
+    },
+    "3": {
+      "level": "Institution",
+      "title": "Arroyo Valley Medical Center",
+      "description": "Pass the emergency entrance and take the main elevators to level 3.",
+      "destination": "Medical ward",
+      "point": [59, 58],
+      "extra": [
+        "Ride desk",
+        "Social work can check for a ride for two. Availability needs confirmation."
+      ],
+      "observations": [
+        [
+          20,
+          43,
+          "Palm trees",
+          "The grounds crew finished pruning the entrance palms yesterday."
+        ],
+        [
+          38,
+          66,
+          "Volunteer",
+          "“We can arrange interpretation. Ask each person which language they prefer.”"
+        ],
+        [
+          75,
+          43,
+          "Reception",
+          "The ride desk closes at 5 PM. After hours, the social worker handles transportation requests."
+        ]
+      ]
+    }
+  },
+  "person": "Leon Brooks",
+  "room": "Room 312",
+  "nurse": "Sam",
+  "charge": "Grace",
+  "brief": "<small>07:00 · Medical ward · Room 312</small><h2>Morning handoff</h2><b>Grace Lee · Night RN</b><p>“Leon Brooks was admitted yesterday after a heart failure exacerbation. He was comfortable at midnight. He’s sitting up now and says he can’t lie flat.”</p><p>Assess what changed, respond to any deterioration and update the team. Reassess and transfer responsibility to Sam, the incoming bedside nurse. Explore barriers to continuing care when Leon is comfortable.</p>",
+  "recommendations": [
+    "Leon Brooks · Heart failure and worsening breathlessness",
+    "Initial SpO₂ 89% with crackles. Now 95% on prescribed oxygen after team care.",
+    "Continue respiratory monitoring, fluid balance and provider review. Escalate any deterioration.",
+    "Breathing improved. Stop monitoring."
+  ],
+  "access": "Address pharmacy access before discharge.",
+  "status": [
+    "SpO₂ 95% · On oxygen",
+    "SpO₂ 89% · RR 28 · Initial",
+    "New breathlessness"
+  ],
+  "review": "<small>Practice review · Fictional case</small><h2>Worsening congestion</h2><p>In this case, fluid overload from decompensated heart failure contributed to Leon’s breathlessness. New hypoxemia requires urgent evaluation. Other causes remain possible.</p><p>"
+}

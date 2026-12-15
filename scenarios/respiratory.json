@@ -1,0 +1,100 @@
+{
+  "role": "Respiratory therapist",
+  "wardDescription": "Grace has paged respiratory therapy to Room 312. Hear the bedside nurse’s concern before entering.",
+  "brief": "<small>Respiratory therapy · 07:00 · Room 312</small><h2>Urgent ward consult</h2><b>Grace Lee · RN</b><p>“Leon Brooks was comfortable at midnight. Now he can barely finish a sentence. Could you assess him with me?”</p><p>Assess the change, call for urgent support, select respiratory care under the existing order and reassess the response. Report your findings and monitoring plan to Grace. She remains the bedside nurse.</p>",
+  "nurse": "Grace",
+  "wardLine": "“I can’t get enough air … can I stay sitting up?”",
+  "order": "Simulation order · Supplemental oxygen for acute hypoxemia under ward protocol. Target SpO₂ 94–98%. No known risk of hypercapnic respiratory failure is documented. Notify the clinician promptly for deterioration. Reassess after any change.",
+  "actions": {
+    "team": [
+      "Activate urgent response",
+      "Grace stays at the bedside. The urgent response team is on its way. Continue your assessment and support."
+    ],
+    "vitals": [
+      "Validate oximetry",
+      "Probe secure, stable waveform, pulse matches manual count. SpO₂ 89% on room air, pulse 108, RR 28/min. Last night SpO₂ was 96%."
+    ],
+    "exam": [
+      "Assess breathing and listen",
+      "Airway patent. Leon is alert, speaking in short phrases with increased effort. Bilateral basal crackles, no wheeze. He feels worse lying flat."
+    ],
+    "support": [
+      "Support upright position",
+      "With Grace, you help Leon sit upright. He can speak more comfortably. Respiratory distress still needs immediate attention."
+    ],
+    "trend": [
+      "Check background",
+      "Heart failure, recent weight gain and positive fluid balance. These findings raise concern for congestion. Other causes need clinical evaluation."
+    ],
+    "order": [
+      "Verify oxygen order",
+      "The order matches Leon’s identifiers and the active chart. Target SpO₂ 94–98% under this ward’s oxygen protocol."
+    ],
+    "oxygen": [
+      "Start ordered oxygen",
+      "You check the source, tubing and interface, explain the procedure and start oxygen by nasal cannula under the simulated order. Check the response."
+    ],
+    "repeat": [
+      "Reassess oxygen and effort",
+      "SpO₂ 95% on prescribed oxygen. RR 21/min. Leon now speaks in full sentences. Basal crackles persist. The team continues evaluating the cause."
+    ],
+    "update": [
+      "Brief the responding clinician",
+      "The clinician acknowledges the change, your findings and the response to oxygen. Continue monitoring together with Grace."
+    ]
+  },
+  "questions": [
+    [
+      "change",
+      "Explore",
+      "When did this start?",
+      "“After midnight … lying flat makes it worse.”"
+    ],
+    [
+      "reflect",
+      "Connect",
+      "I’m staying with you. Short answers are fine.",
+      "“Thank you … I was scared.”"
+    ],
+    [
+      "quiet",
+      "Listen",
+      "Give Leon time to catch his breath.",
+      "Leon nods and takes a moment."
+    ],
+    [
+      "baseline",
+      "History",
+      "Do you usually use oxygen at home?",
+      "“No. I don’t usually need it.”"
+    ],
+    [
+      "past",
+      "History",
+      "Have you ever needed breathing support before?",
+      "“I needed oxygen last winter when my heart trouble flared up.”"
+    ],
+    [
+      "concern",
+      "Explore",
+      "What worries you about the oxygen?",
+      "“Will I need it at home? My sister is the only person who can drive me to appointments.”",
+      "repeat"
+    ],
+    [
+      "explain",
+      "Connect",
+      "We’ll reassess together. May I tell Grace about the travel concern?",
+      "“Yes. Could she help me plan a follow-up?”",
+      "concern"
+    ]
+  ],
+  "recommendations": [
+    "Leon Brooks · New respiratory distress, previously 96% on room air",
+    "Reliable SpO₂ 89%, RR 28 and basal crackles. Now 95%, RR 21 on prescribed nasal oxygen. Crackles persist.",
+    "Monitor oxygenation, effort and alertness. Maintain the ordered target and urgently escalate any deterioration.",
+    "Stop observation because saturation is now in range."
+  ],
+  "access": "With Leon’s permission, discuss transportation for follow-up.",
+  "review": "<small>Respiratory care · Practice review</small><h2>What improved?</h2><p>Oxygenation and breathing effort improved. Persistent crackles and heart failure history still require team evaluation. A saturation in range alone cannot establish recovery.</p>"
+}

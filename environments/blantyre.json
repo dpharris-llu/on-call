@@ -1,0 +1,89 @@
+{
+  "images": ["world", "region", "community", "hospital"],
+  "scenes": [
+    {
+      "level": "World",
+      "title": "Malawi",
+      "description": "Your morning shift takes you to southern Malawi. Follow the route into the Shire Highlands.",
+      "destination": "Southern Malawi",
+      "point": [60, 56],
+      "extra": [
+        "Assignment",
+        "Medical ward · Hillview Hospital, a fictional teaching setting in Blantyre."
+      ],
+      "observations": [
+        [48, 35, "Africa", "Blantyre is in Malawi’s Southern Region."],
+        [66, 62, "Indian Ocean", "Malawi is landlocked."],
+        [44, 62, "Local time", "Malawi uses Central Africa Time."]
+      ]
+    },
+    {
+      "level": "Region",
+      "title": "Shire Highlands",
+      "description": "The hills of southern Malawi surround a busy commercial city.",
+      "destination": "Blantyre",
+      "point": [51, 42],
+      "extra": [
+        "Local time",
+        "Central Africa Time · UTC+2. Morning handover starts at 07:00."
+      ],
+      "observations": [
+        [27, 57, "Fields", "The region includes tea-growing areas."],
+        [66, 26, "Highlands", "The route crosses hilly terrain."],
+        [
+          60,
+          68,
+          "Transport",
+          "Ask about travel time before arranging follow-up."
+        ]
+      ]
+    },
+    {
+      "level": "Community",
+      "title": "Blantyre",
+      "description": "The team serves people from across Blantyre and Limbe. Ask each person about their own travel arrangements.",
+      "destination": "Hillview Hospital",
+      "point": [43, 54],
+      "extra": [
+        "Getting around",
+        "Minibuses serve many routes. A familiar route may be difficult for someone who feels unsteady."
+      ],
+      "observations": [
+        [
+          25,
+          46,
+          "City centre",
+          "Businesses and public services draw commuters across the city."
+        ],
+        [62, 26, "Hills", "Blantyre lies among several hills."],
+        [
+          70,
+          70,
+          "Minibuses",
+          "Minibuses serve many routes. A familiar route may be difficult for someone who feels unsteady."
+        ]
+      ]
+    },
+    {
+      "level": "Institution",
+      "title": "Hillview Hospital",
+      "description": "Follow the covered walkway to the adult medical ward. This hospital and its procedures are fictional.",
+      "destination": "Medical ward",
+      "point": [46, 54],
+      "extra": [
+        "Reception",
+        "Staff can arrange language support. Ask which language the patient prefers."
+      ],
+      "observations": [
+        [20, 35, "Canopy", "Visitors wait in the shade."],
+        [
+          65,
+          57,
+          "Information desk",
+          "Staff can arrange language support. Ask which language the patient prefers."
+        ],
+        [82, 28, "Upper floor", "A teaching seminar starts at noon."]
+      ]
+    }
+  ]
+}

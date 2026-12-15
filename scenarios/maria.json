@@ -1,0 +1,248 @@
+{
+  "moves": [
+    [
+      "hello",
+      "Connect",
+      "I’m your nurse. What would you like me to call you?",
+      "Maria, please.",
+      "Maria, please. I’m glad you came.",
+      "",
+      1
+    ],
+    [
+      "story",
+      "Explore",
+      "What happened just before you came in?",
+      "I got shaky and sweaty at work. My vision went blurry. I’m still shaky.",
+      "I nearly passed out stacking boxes. I got sweaty and shaky. I thought it was the heat. I’m still shaky."
+    ],
+    [
+      "family",
+      "Permission",
+      "Would you like your visitor to stay while we talk?",
+      "Yes. Ana’s my daughter. She can stay.",
+      "Yes. Ana’s my daughter. Please include her when you explain the plan.",
+      "",
+      1
+    ],
+    [
+      "language",
+      "Connect",
+      "What language would you like us to use?",
+      "English, please.",
+      "English. Could you write the plan down, too?",
+      "",
+      1
+    ],
+    [
+      "ill",
+      "History",
+      "What medical conditions have you been managing?",
+      "Type 2 diabetes.",
+      "Type 2 diabetes for eight years. My medicine changed last month."
+    ],
+    [
+      "med",
+      "History",
+      "What medicines did you take today?",
+      "Glipizide this morning.",
+      "Glipizide before breakfast. I started it last month."
+    ],
+    [
+      "meal",
+      "History",
+      "When did you last eat?",
+      "Breakfast. I missed lunch.",
+      "Breakfast. I packed lunch but never got a break."
+    ],
+    [
+      "work",
+      "Explore",
+      "What got in the way of lunch?",
+      "I couldn’t leave my station.",
+      "Nobody could cover me at the warehouse. My lunch is still in the fridge.",
+      "meal"
+    ],
+    [
+      "heat",
+      "Explore",
+      "You were at work. What was it like there?",
+      "Hot. I was moving boxes.",
+      "Hot, even with the fans. I thought that explained it.",
+      "story"
+    ],
+    [
+      "past",
+      "History",
+      "Has anything like this happened before?",
+      "Never this bad.",
+      "I’ve been shaky before lunch twice this month. This time I almost fell.",
+      "story"
+    ],
+    [
+      "kin",
+      "History",
+      "What illnesses run in your family?",
+      "Mom has diabetes.",
+      "Mom has diabetes. Dad had a heart attack in his sixties."
+    ],
+    [
+      "time",
+      "Reflect",
+      "It sounds like getting home is weighing on you.",
+      "Yes. I need to catch the bus.",
+      "Yes. My mother needs me and we’re depending on the last bus.",
+      "",
+      1
+    ],
+    [
+      "ride",
+      "Explore",
+      "Tell me about getting home today.",
+      "We’re taking the bus.",
+      "Ana came by bus too. We don’t have another ride if we miss it.",
+      "time"
+    ],
+    [
+      "help",
+      "Permission",
+      "Could I ask social work about a ride for you both?",
+      "Just ask about the ride, please.",
+      "Yes, just about the ride. Please check whether Ana can come.",
+      "ride",
+      1
+    ],
+    [
+      "home",
+      "Explore",
+      "Who’s counting on you at home?",
+      "I’d rather not go into that.",
+      "My mother. My neighbor can only stay with her until six.",
+      "time"
+    ],
+    [
+      "support",
+      "Reflect",
+      "You’re here trying to get well and still looking after your mother.",
+      "Yes.",
+      "Exactly. Could I call my brother to take over?",
+      "care",
+      1
+    ],
+    [
+      "assume",
+      "Explore",
+      "You skipped lunch because you couldn’t afford it, right?",
+      "No. I brought lunch. Why would you assume that?",
+      "",
+      "meal",
+      -2
+    ],
+    [
+      "slow",
+      "Reflect",
+      "I’m sorry I rushed you. We can slow down.",
+      "Thank you. One thing at a time.",
+      "",
+      "pressure",
+      2
+    ],
+    [
+      "pause",
+      "Listen",
+      "Give Maria a moment without asking another question.",
+      "…",
+      "",
+      "",
+      1
+    ],
+    [
+      "later",
+      "Permission",
+      "Would you like a break from questions?",
+      "Yes, please. Give me a moment.",
+      "",
+      "",
+      1
+    ]
+  ],
+  "environment": "california",
+  "images": ["emergency", "maria", "emergency-map"],
+  "scenes": [
+    {
+      "level": "Department",
+      "title": "Emergency department",
+      "description": "Denise, the charge nurse, looks up from the station. Ask for a handoff or use the floor plan to find Room 6.",
+      "destination": "Denise · Handoff",
+      "point": [19, 42],
+      "extra": [
+        "Handoff",
+        "“Maria Alvarez, 54, nearly fainted at work. She’s awake and asking to leave. Please reassess her and bring any concerns to the team.”"
+      ],
+      "observations": [
+        [
+          51,
+          37,
+          "Physician",
+          "“Let me know right away if anyone needs urgent reassessment.”"
+        ],
+        [
+          32,
+          31,
+          "Station computer",
+          "Triage recorded near-syncope and fatigue. Diabetes is listed. The medication list is incomplete. No bedside glucose result is recorded."
+        ],
+        [
+          48,
+          60,
+          "Corridor",
+          "The evening cleaning crew is testing a new floor polish."
+        ]
+      ]
+    },
+    {
+      "level": "Room",
+      "title": "Room 6",
+      "description": "Maria holds her phone. A visitor sits beside her. Introduce yourself and ask whom she wants involved.",
+      "destination": "Speak with Maria",
+      "point": [24, 41],
+      "extra": [
+        "Review chart",
+        "Triage recorded near-syncope and fatigue. Diabetes is listed. The medication list is incomplete. No bedside glucose result is recorded."
+      ],
+      "observations": [
+        [11, 24, "Whiteboard", "The team has not set a discharge time."],
+        [
+          48,
+          36,
+          "Visitor",
+          "She looks toward Maria before answering. Ask Maria whether she wants her visitor involved."
+        ],
+        [29, 69, "Bed linens", "A fresh blanket is folded across the bed."]
+      ]
+    },
+    {
+      "level": "Patient",
+      "title": "Maria Alvarez",
+      "description": "",
+      "destination": "",
+      "point": [0, 0],
+      "extra": ["", ""],
+      "observations": [
+        [
+          19,
+          26,
+          "Face",
+          "Maria looks at you and responds to your introduction. Her forehead is damp."
+        ],
+        [
+          40,
+          69,
+          "Phone",
+          "Maria keeps checking the time. Her screen is private. Ask what is on her mind."
+        ],
+        [8, 49, "Gown", "The fabric has a small blue geometric pattern."]
+      ]
+    }
+  ]
+}

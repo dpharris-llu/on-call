@@ -1,0 +1,48 @@
+"""Run against a served game with Python Playwright and Chromium."""
+import os,shutil
+from playwright.sync_api import sync_playwright
+base=os.getenv('GAME_URL','http://127.0.0.1:8093/')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=shutil.which('chromium'))
+ for unit in ['ed','ward','blantyre','rt']:
+  for w in [390,1300]:
+   t=b.new_page(viewport={'width':w,'height':860})
+   errors=[]
+   t.on('pageerror',lambda e:errors.append(str(e)))
+   t.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
+   t.set_default_timeout(8000)
+   t.goto(base)
+   t.locator('[data-unit='+unit+']').click()
+   t.wait_for_url('**/?unit='+unit)
+   t.wait_for_selector('section .go')
+   assert t.evaluate("performance.getEntriesByType('resource').filter(e=>e.name.endsWith('.jpg')).length")==1
+   for _ in range(5):t.click('section .go')
+   t.click('dialog .go')
+   for i in range(4):
+    if i==1 and unit=='blantyre' and w==1300:t.click('[data-safe=safe]')
+    t.click('[data-door="'+str(i)+'"]')
+   t.click('section .go')
+   for k in (['touch','safe'] if unit=='blantyre' and w!=1300 else [])+['intro','curtain','name','band']+(['fix'] if unit=='blantyre' else [])+['rub','touch']:t.click('[data-safe='+k+']')
+   print(unit,t.inner_text('h1'))
+   if unit=='rt':
+    for a in ['team','vitals','exam','support','order','oxygen']:t.click('[data-action='+a+']')
+    t.locator('#paper .option').first.click();assert t.inner_text('#feedback')
+    t.locator('#paper .option').nth(1).click()
+    for a in ['repeat','update']:t.click('[data-action='+a+']')
+    t.click('text=Give handoff')
+    for i in range(3):t.check('#r'+str(i))
+   elif unit!='ed':
+    for a in ['team','vitals','exam','support','update','repeat']:t.click('[data-action='+a+']')
+    t.click('text=Give handoff')
+    for i in range(3):t.check('#r'+str(i))
+   else:
+    for a in ['vitals','test','team','protocol','repeat']:
+     t.click('button[onclick="clinical(\''+a+'\')"]')
+     if a in ['test','protocol']:t.click('#ready')
+    t.click('text=Give handoff')
+    for k in 'sbar':t.check('input[value='+k+']')
+   t.click('text=Give report');print(t.inner_text('h1'),t.evaluate('document.body.scrollWidth'));assert 'Safety decisions' in t.inner_text('dialog')
+   assert t.inner_text('h1')=='Shift complete'
+   assert not errors,errors
+   t.evaluate("Promise.all(pics.map(async src=>{let image=new Image();image.src=src;await image.decode()}))")
+   t.close()

@@ -1,0 +1,164 @@
+{
+  "wardLine": "“I don’t want to keep asking for help. I usually walk everywhere.”",
+  "actions": {
+    "vitals": [
+      "Vital signs",
+      "Resting BP 94/60, pulse 106, RR 20. She feels lightheaded. Do not stand her for a test while unsafe."
+    ],
+    "exam": [
+      "Focused assessment",
+      "Alert, dry mouth, reports scant urine. No fall or injury reported."
+    ],
+    "trend": [
+      "Review intake and output",
+      "Overnight record shows repeated vomiting and little oral intake."
+    ],
+    "team": [
+      "Urgent clinical review",
+      "The clinician is coming. A colleague stays with Thandiwe."
+    ],
+    "support": [
+      "Secure bedside",
+      "Bed low and locked, call bell within reach. Arrange assisted toileting and explain how to request help."
+    ],
+    "update": [
+      "Report change",
+      "You communicate symptoms and observations. The clinician reviews medicines and initiates supervised rehydration."
+    ],
+    "repeat": [
+      "Reassess",
+      "Later BP 108/68, pulse 88. Less dizzy at rest. Mobility still needs reassessment with assistance."
+    ],
+    "consult": [
+      "Arrange follow-up",
+      "With consent you request help planning transport. No ride is confirmed."
+    ]
+  },
+  "questions": [
+    [
+      "language",
+      "Permission",
+      "Which language would you prefer?",
+      "“Chichewa, please.” A trained interpreter joins. Dialogue appears in English."
+    ],
+    [
+      "change",
+      "Explore",
+      "What happened when you got up?",
+      "“My vision went dark. I sat back down.”"
+    ],
+    [
+      "reflect",
+      "Connect",
+      "You’re used to being independent. We can help while you recover.",
+      "“Thank you. I was embarrassed to ask.”"
+    ],
+    [
+      "meds",
+      "History",
+      "Which medicines did you take before admission?",
+      "“My blood pressure tablet. I wrote its name in my notebook. We can check together.”"
+    ],
+    [
+      "family",
+      "History",
+      "What health conditions run in your family?",
+      "“My father also had high blood pressure.”"
+    ],
+    [
+      "home",
+      "Explore",
+      "What do you usually do during the day?",
+      "“I run a tailoring shop near Limbe. My sister is covering today.”"
+    ],
+    [
+      "barrier",
+      "Explore",
+      "How will you get home?",
+      "“I usually take a minibus and walk uphill. I’m worried I’ll feel faint again.”",
+      "home"
+    ],
+    [
+      "consent",
+      "Permission",
+      "May I ask the team about travel arrangements?",
+      "“Yes, but please let me call my sister myself.”",
+      "barrier"
+    ],
+    [
+      "quiet",
+      "Listen",
+      "Pause and listen.",
+      "She relaxes her grip on the blanket."
+    ]
+  ],
+  "environment": "blantyre",
+  "images": ["ward", "thandiwe", "ward-map"],
+  "scenes": [
+    {
+      "level": "Ward",
+      "title": "Adult medical ward",
+      "description": "Ruth is finishing her night shift. Receive her handover before approaching Bed 4.",
+      "destination": "Meet Ruth",
+      "point": [20, 45],
+      "extra": ["Handover", ""],
+      "observations": [
+        [16, 34, "Ruth", "“She asked for help to get up.”"],
+        [30, 61, "Chart", ""],
+        [
+          64,
+          39,
+          "Bay",
+          "Use privacy curtains before discussing personal information."
+        ]
+      ]
+    },
+    {
+      "level": "Bay",
+      "title": "Bay B · Bed 4",
+      "description": "The patient reaches toward the edge of the bed. The shared bay is busy.",
+      "destination": "Approach patient",
+      "point": [28, 44],
+      "extra": [
+        "Chart",
+        "Admitted yesterday after vomiting and poor intake. Hypertension. Admission BP 118/74. Medicines awaiting reconciliation."
+      ],
+      "observations": [
+        [18, 23, "Posture", "She is sitting up."],
+        [73, 56, "Notebook", "It belongs to the patient. Ask before looking."],
+        [59, 24, "Window", "The ward faces a brick courtyard."]
+      ]
+    },
+    {
+      "level": "Patient",
+      "title": "Thandiwe Banda",
+      "description": "",
+      "destination": "",
+      "point": [0, 0],
+      "extra": ["", ""],
+      "observations": [
+        [22, 24, "Demeanor", "Her brow is furrowed. Ask what is worrying her."],
+        [32, 65, "Hands", "She grips the blanket."],
+        [49, 29, "Curtain", "Voices carry between beds."]
+      ]
+    }
+  ],
+  "person": "Thandiwe Banda",
+  "room": "Bed 4",
+  "nurse": "Peter",
+  "charge": "Ruth",
+  "brief": "<small>07:00 · Medical ward · Bed 4</small><h2>Morning handoff</h2><b>Ruth Phiri · Night RN</b><p>“Thandiwe was admitted yesterday after vomiting. She felt faint on the way to the toilet this morning. She wants to get up again.”</p><p>Assess what changed, respond to any deterioration and update the team. Reassess and transfer responsibility to Peter, the incoming bedside nurse. Explore barriers to continuing care when Thandiwe is comfortable.</p>",
+  "recommendations": [
+    "Thandiwe Banda · Dizziness after vomiting",
+    "BP improved from 94/60 to 108/68 after care.",
+    "Assist transfers, monitor symptoms, BP and fluid balance, and escalate deterioration.",
+    "Allow independent walking because resting BP improved."
+  ],
+  "access": "Review transport before discharge.",
+  "status": [
+    "BP 108/68 · Assisted mobility",
+    "BP 94/60 · Initial",
+    "Dizziness on standing"
+  ],
+  "review": "<small>Practice review · Fictional case</small><h2>Dizziness and fall risk</h2><p>In this case, volume depletion after vomiting contributed to symptomatic hypotension. A better resting pressure alone cannot establish safe walking. Other causes remain possible.</p><p>"
+}

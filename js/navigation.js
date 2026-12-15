@@ -245,6 +245,7 @@ position = function () {
 window.onresize = position;
 function units() {
   popup(`<small>On Call · Choose your profession</small><h2>Choose your shift</h2>
+ <button class=case onclick="location.href='./training/'"><small>All professions · Independent study</small><b>Clinical Training Center</b>Medical terminology →</button>
  <h3>Registered nurse</h3>
  <button class=case data-unit="triage" onclick="location.search='?unit=triage'"><small>California · 12 adult cases</small><b>Emergency triage</b>First through the door</button>
  <button class=case data-unit="ward"  onclick="location.search='?unit=ward'"><small>07:00 · California · Room 312</small><b>Inpatient ward</b>A restless night</button>

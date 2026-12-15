@@ -1,6 +1,8 @@
 # On Call
 
 [Choose a shift](https://dpharris-llu.github.io/on-call/)
+[Clinical Training Center](https://dpharris-llu.github.io/on-call/training/) is independent of clinical shifts. The first module includes 12 medical terminology lessons. Progress is local to the browser. Run `python3 tests/training.py` with the server running.
+
 
 Fictional teaching simulations for discussion. Clinical and local faculty review is pending. The cases and feedback are public. Do not enter patient or student records.
 

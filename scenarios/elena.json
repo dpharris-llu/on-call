@@ -1,0 +1,230 @@
+{
+  "environment": "california",
+  "scenes": [
+    {
+      "level": "Clinic",
+      "title": "Behavioral health reception",
+      "description": "Elena has arrived from work. Receive your referral before going to the counseling room.",
+      "destination": "Counseling room",
+      "point": [
+        60,
+        47
+      ],
+      "extra": [
+        "Referral",
+        "Review the referral privately."
+      ],
+      "observations": [
+        [
+          18,
+          51,
+          "Reception desk",
+          "Confirm attendance discreetly. Save personal questions for the private room."
+        ],
+        [
+          44,
+          44,
+          "Appointment record",
+          "Two visits were missed. The chart does not explain why."
+        ],
+        [
+          76,
+          63,
+          "Waiting area",
+          "Several people are within earshot of reception."
+        ]
+      ]
+    },
+    {
+      "level": "Room",
+      "title": "Counseling room",
+      "description": "Elena has ten minutes before her bus. Prepare for a confidential conversation and invite her to choose a seat.",
+      "destination": "Meet Elena",
+      "point": [
+        48,
+        59
+      ],
+      "extra": [
+        "Before you begin",
+        "Introduce yourself as a trainee, explain supervision and the limits of confidentiality, and check that Elena wants to proceed."
+      ],
+      "observations": [
+        [
+          29,
+          60,
+          "Seating",
+          "The angled chairs allow eye contact without requiring it."
+        ],
+        [
+          86,
+          38,
+          "Door",
+          "Check that the door closes and conversations cannot be overheard."
+        ],
+        [
+          47,
+          70,
+          "Side table",
+          "Tissues are within reach. Leave room for Elena to respond at her own pace."
+        ]
+      ]
+    },
+    {
+      "level": "Client",
+      "title": "Elena",
+      "description": "",
+      "destination": "",
+      "point": [
+        50,
+        50
+      ],
+      "extra": [
+        "",
+        ""
+      ],
+      "observations": []
+    }
+  ],
+  "images": [
+    "clinic-0",
+    "clinic-1"
+  ],
+  "overrides": {
+    "0": {
+      "level": "World",
+      "title": "Before the next rain",
+      "description": "You’re a supervised behavioral health trainee. Follow the route to Arroyo Valley for your first meeting with Elena.",
+      "destination": "Southern California",
+      "point": [
+        44,
+        48
+      ],
+      "extra": [
+        "Your role",
+        "Explore the community, review the referral and prepare a private space. At the visit, choose social work, clinical psychology or marriage and family therapy."
+      ],
+      "observations": [
+        [
+          29,
+          39,
+          "Pacific Ocean",
+          "Marine air moderates coastal temperatures. Inland areas can stay much hotter."
+        ],
+        [
+          57,
+          33,
+          "North America",
+          "The assignment is in the United States. Insurance coverage and access to care vary. Ask about the patient’s experience."
+        ],
+        [
+          39,
+          34,
+          "Clinic hours",
+          "This outpatient team offers brief appointments alongside pediatric visits."
+        ]
+      ]
+    },
+    "1": {
+      "level": "Region",
+      "title": "Inland Southern California",
+      "description": "Freeways connect the valley to the surrounding cities. Look for what a map leaves out about getting to care.",
+      "destination": "Arroyo Valley",
+      "point": [
+        53,
+        46
+      ],
+      "extra": [
+        "Travel time",
+        "A nearby clinic can still be difficult to reach without a car. Ask about the trip before assuming distance is the issue."
+      ],
+      "observations": [
+        [
+          25,
+          35,
+          "Mountain ridge",
+          "A weekend hiking festival has moved to the north side of the range."
+        ],
+        [
+          67,
+          48,
+          "Freeway",
+          "The freight corridor runs through a cluster of distribution centers. Some warehouses lack air conditioning."
+        ],
+        [
+          33,
+          57,
+          "Farm roads",
+          "A produce stand near the fields sells peaches on Saturdays."
+        ]
+      ]
+    },
+    "2": {
+      "level": "Community",
+      "title": "Arroyo Valley",
+      "description": "Elena and her three children live in this neighborhood. Her sister helps Mateo get ready for school.",
+      "destination": "Medical center",
+      "point": [
+        56,
+        48
+      ],
+      "extra": [
+        "Community resources",
+        "The neighborhood center offers evening family groups. Ask whether these would fit Elena’s schedule."
+      ],
+      "observations": [
+        [
+          36,
+          42,
+          "School",
+          "The elementary school opens before most local offices."
+        ],
+        [
+          64,
+          63,
+          "Bus stop",
+          "Evening buses are less frequent. The next bus after a missed connection may be an hour away."
+        ],
+        [
+          58,
+          30,
+          "Apartments",
+          "Some residents rent. A building’s appearance gives little information about conditions inside."
+        ]
+      ]
+    },
+    "3": {
+      "level": "Institution",
+      "title": "Arroyo Valley Medical Center",
+      "description": "The pediatric team referred Elena to the community clinic on campus. She is coming for support in her own right.",
+      "destination": "Behavioral health",
+      "point": [
+        59,
+        58
+      ],
+      "extra": [
+        "Care team",
+        "Your supervisor is available for consultation. Elena is the client in this visit."
+      ],
+      "observations": [
+        [
+          31,
+          36,
+          "Pediatrics",
+          "Mateo has had two emergency visits for asthma in six weeks."
+        ],
+        [
+          51,
+          51,
+          "Outpatient entrance",
+          "Behavioral health shares an entrance with family services."
+        ],
+        [
+          70,
+          66,
+          "Information desk",
+          "Visitors can ask for directions without stating their reason for care."
+        ]
+      ]
+    }
+  }
+}

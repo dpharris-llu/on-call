@@ -12,6 +12,7 @@ Fictional teaching simulations for discussion. Clinical and local faculty review
 
 | Link | Profession | Encounter |
 | --- | --- | --- |
+| [Behavioral health](https://dpharris-llu.github.io/on-call/?unit=behavioral) | Social work, clinical psychology or marriage and family therapy | Elena · Before the next rain |
 | [ER triage](https://dpharris-llu.github.io/on-call/?unit=triage) | Triage nurse | 12 adults in three groups with two reassessments |
 | [Emergency](https://dpharris-llu.github.io/on-call/?unit=ed) | Registered nurse | Maria Alvarez |
 | [Medical ward](https://dpharris-llu.github.io/on-call/?unit=ward) | Registered nurse | Leon Brooks |

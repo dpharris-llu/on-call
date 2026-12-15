@@ -8,7 +8,10 @@ with sync_playwright() as p:
         errors = []
         t.on('pageerror', lambda e: errors.append(str(e)))
         t.goto(os.getenv('GAME_URL','http://127.0.0.1:8093/'))
-        t.click('text=Clinical Training Center')
+        with t.expect_popup() as opened:
+            t.click('text=Clinical Training Center')
+        t=opened.value
+        t.on('pageerror',lambda e: errors.append(str(e)))
         t.wait_for_selector('.hero')
         t.click('.hero a')
         t.click('.tile')

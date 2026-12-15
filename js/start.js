@@ -2,6 +2,7 @@
 const $ = (selector) => document.querySelector(selector);
 const routes = {
   triage: "triage",
+  behavioral: "elena",
   eye: "daniel",
   cardio: "emi",
   ed: "maria",
@@ -11,10 +12,11 @@ const routes = {
 };
 const requested = new URLSearchParams(location.search).get("unit");
 const unit = Object.hasOwn(routes, requested) ? requested : "ed";
+const behavioral = unit === "behavioral";
 const cardio = unit === "cardio";
 const rt = unit === "rt";
 const bl = unit === "blantyre",
-  ward = unit !== "ed" && unit !== "eye";
+  ward = !behavioral && unit !== "ed" && unit !== "eye";
 let scenario,
   pics,
   data,
@@ -92,6 +94,12 @@ async function start() {
     await loadScript("viewer");
   }
   await loadScript("navigation");
+  if (behavioral) {
+    await loadScript("behavioral");
+    render();
+    document.body.inert = false;
+    return;
+  }
   if (cardio) await loadScript("cardiology");
   if (unit === "eye")
     $("header span").textContent = "Ophthalmologist · Emergency";

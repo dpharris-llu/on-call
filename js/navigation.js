@@ -57,10 +57,11 @@ function go(k) {
   window.scrollTo(0, 0);
 }
 function advance() {
-  if (n === 4) fact(4);
+  if (n === 4 && (!behavioral || !accepted)) fact(4);
   else go(n + 1);
 }
 function map() {
+  if (behavioral) return;
   if (n >= 4 && !$("#plan img").hasAttribute("src"))
     $("#plan img").src = pics[6];
   let visible =
@@ -76,7 +77,7 @@ function map() {
     (n === 6 ? "In conversation" : "Exploring");
 }
 function toggle() {
-  if (n < 4)
+  if (behavioral || n < 4)
     return popup(
       "<h2>Your route</h2>" +
         data
@@ -130,6 +131,7 @@ function render() {
         "</button>",
     )
     .join("");
+  if (behavioral && displayVisit()) return;
   $("main").className = n === 0 ? "world" : n === 6 ? "talk" : "";
   $("#view").onload = position;
   $("#view").src = pics[Math.min(n, 5)];
@@ -159,9 +161,11 @@ function render() {
           ')">' +
           (n === 4
             ? accepted
-              ? ward
-                ? "Enter " + scenario.room
-                : "Enter Room 6"
+              ? behavioral
+                ? a
+                : ward
+                  ? "Enter " + scenario.room
+                  : "Enter Room 6"
               : "Receive assignment"
             : a) +
           " →</button></div>");
@@ -173,7 +177,7 @@ $("main").insertAdjacentHTML(
   '<div id="points" style="display:contents"></div>',
 );
 function examine(j) {
-  if (n === 4 && j === 1) return chart();
+  if (!behavioral && n === 4 && j === 1) return chart();
   let [, , title, body] = observations[n][j];
   info(title, body);
   markers();
@@ -224,6 +228,7 @@ function markers() {
 const oldRender = render;
 render = function () {
   oldRender();
+  if (behavioral && n === 6) return;
   $("section").insertAdjacentHTML(
     "beforeend",
     "<details id=examine><summary>Explore this scene · 3 observations</summary>" +
@@ -239,15 +244,16 @@ render = function () {
 };
 const oldPosition = position;
 position = function () {
+  if (behavioral && n === 6) return;
   oldPosition();
   markers();
 };
 window.onresize = position;
 function units() {
   popup(`<small>On Call · Choose your profession</small><h2>Choose your shift</h2>
- <button class=case onclick="location.href='./careers/'"><small>Explore careers · 12 mentors</small><b>A Day in the Life of…</b>Follow Maya through a hospital day →</button>
- <button class=case onclick="location.href='./behavioral-health/'"><small>Behavioral health · 3 perspectives</small><b>Before the next rain</b>A conversation with Elena →</button>
- <button class=case onclick="location.href='./training/'"><small>All professions · Independent study</small><b>Clinical Training Center</b>Medical terminology →</button>
+ <button class=case onclick="window.open('./careers/','_blank','noopener')"><small>Career Center · 12 mentors</small><b>A Day in the Life of…</b>Follow Maya through a hospital day →</button>
+ <button class=case data-unit="behavioral" onclick="location.search='?unit=behavioral'"><small>Behavioral health · 3 perspectives</small><b>Before the next rain</b>Community clinic · Meet Elena →</button>
+ <button class=case onclick="window.open('./training/','_blank','noopener')"><small>Learning Center · Independent study</small><b>Clinical Training Center</b>Medical terminology →</button>
  <button class=case onclick="location.href='./public-health/'"><small>Public health nurse · Community assessment</small><b>Public Health Practice</b>The Missing Inhalers →</button>
  <h3>Registered nurse</h3>
  <button class=case data-unit="triage" onclick="location.search='?unit=triage'"><small>California · 12 adult cases</small><b>Emergency triage</b>First through the door</button>

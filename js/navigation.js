@@ -254,6 +254,7 @@ function units() {
  <button class=case onclick="window.open('./careers/','_blank','noopener')"><small>Career Center · 12 mentors</small><b>A Day in the Life of…</b>Follow Maya through a hospital day →</button>
  <button class=case data-unit="behavioral" onclick="location.search='?unit=behavioral'"><small>Behavioral health · 3 perspectives</small><b>Before the next rain</b>Community clinic · Meet Elena →</button>
  <button class=case onclick="window.open('./training/','_blank','noopener')"><small>Learning Center · Independent study</small><b>Clinical Training Center</b>Medical terminology →</button>
+ <button class=case data-unit="home" onclick="location.href='./home-visit/'"><small>Public health nurse · Home visit</small><b>After the rain</b>Elena’s apartment and neighborhood →</button>
  <button class=case onclick="location.href='./public-health/'"><small>Public health nurse · Community assessment</small><b>Public Health Practice</b>The Missing Inhalers →</button>
  <h3>Registered nurse</h3>
  <button class=case data-unit="triage" onclick="location.search='?unit=triage'"><small>California · 12 adult cases</small><b>Emergency triage</b>First through the door</button>

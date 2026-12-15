@@ -1,6 +1,8 @@
 # On Call
 
 [Choose a shift](https://dpharris-llu.github.io/on-call/)
+[After the rain](https://dpharris-llu.github.io/on-call/home-visit/) follows a public health nurse through Elena’s apartment and a neighborhood walk. Four follow-ups illustrate decisions. All plans use the same fictional ED and inpatient counts. Run `GAME_URL=http://localhost:8093/ python3 tests/home_visit.py` with the server running.
+
 [A Day in the Life of…](https://dpharris-llu.github.io/on-call/careers/) is a standalone career discovery game. The careers directory can be published at any static web root.
 
 [Public Health Practice](https://dpharris-llu.github.io/on-call/public-health/) starts The Missing Inhalers, a fictional community assessment. Model assumptions appear in the debrief.

@@ -43,7 +43,7 @@ function page(n) {
   window.scrollTo(0, 0);
 }
 function intro() {
-  return `<section class=hero><div><small>Public health practice · Case 01</small><h1>The Missing<br>Inhalers</h1><p>Monday morning · San Bernardino County</p><blockquote>“More children are coming to the emergency department with asthma. Where would you start, and what would you change?”</blockquote><p>You’re the public health nurse. Compare three neighborhoods, interview residents and cite at least three sources. You have 30 days and $100,000 to propose a response.</p>${go(1, "Enter Arroyo →")} <p class=sub>One sitting · Refreshing resets the case.</p></div></section>`;
+  return `<section class=hero><div><small>Public health practice · Case 01</small><h1>The Missing<br>Inhalers</h1><p>Monday morning · San Bernardino County</p><blockquote>“More children are coming to the emergency department with asthma. Where would you start, and what would you change?”</blockquote><p>You’re the public health nurse. Compare three neighborhoods, interview residents and cite at least three sources. You have 30 days and $100,000 to propose a response.</p>${go(1, "Enter Arroyo →")} <a href="../home-visit/" style="display:inline-block;padding:12px;text-decoration:underline">Visit Elena’s apartment ↗</a> <p class=sub>One sitting · Refreshing resets the case.</p></div></section>`;
 }
 function map() {
   return `<div class=row><h2>Arroyo neighborhood</h2>${go(2, "Compare visit rates →")}</div><p>${stage >= 0 ? "Fieldwork closed. Review conversations below." : day >= 30 ? "Day 30 · Submit your proposal using your field notes." : "Select a location. Each question uses two days. Looking around is free."}</p>

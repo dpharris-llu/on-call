@@ -1,0 +1,296 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #081b20;
+  color: #fffaf0;
+  font: 16px/1.5 system-ui;
+  --gold: #ffd092;
+  --sea: #99e0d2;
+  --edge: #37545a;
+}
+header,
+footer,
+.row,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header,
+footer {
+  background: #051418;
+  padding: 12px 4%;
+}
+a {
+  color: var(--sea);
+}
+.brand,
+h1,
+h2,
+h3,
+blockquote {
+  font:
+    normal 28px Georgia,
+    serif;
+  margin: 10px 0;
+}
+.brand {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+h1 {
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+h3,
+blockquote {
+  font-size: 24px;
+}
+blockquote {
+  line-height: 1.28;
+}
+b,
+small {
+  color: var(--gold);
+}
+small {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+main {
+  width: min(1340px, 94%);
+  margin: 20px auto 40px;
+  min-height: 75vh;
+  outline: none;
+}
+section,
+article,
+dialog,
+details {
+  background: #102d34;
+  color: inherit;
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+  padding: clamp(15px, 2vw, 30px);
+  margin: 12px 0;
+}
+button,
+select,
+.btn {
+  background: #18373e;
+  color: inherit;
+  font: 600 15px/1.4 system-ui;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #48666b;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover,
+button:focus-visible,
+.btn:hover {
+  border-color: var(--gold);
+}
+.primary,
+.active {
+  background: var(--gold);
+  color: #11282e;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+p,
+footer {
+  color: #c4d5d5;
+}
+footer {
+  font-size: 14px;
+}
+.hero {
+  min-height: 65vh;
+  background:
+    linear-gradient(90deg, #071b20fa, #071b20d9 42%, #071b2011),
+    url("bed-0.jpg") center/cover;
+  display: grid;
+  align-content: center;
+  padding: 5%;
+}
+.hero p {
+  color: white;
+  max-width: 540px;
+  font-size: 18px;
+}
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(315px, 100%), 1fr));
+  margin: 14px 0;
+}
+.grid > * {
+  margin: 0;
+}
+.face {
+  width: 78px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: url(../public-health/people.jpg) 66.66667% 0/400% 200%;
+}
+.quote {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 14px 0;
+}
+.scene {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.scene img {
+  width: 100%;
+  display: block;
+}
+.scroll {
+  overflow: auto;
+  margin: 14px 0;
+}
+.dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid ivory;
+  background: #08282ce6;
+  box-shadow:
+    0 0 0 5px #ffffff44,
+    0 2px 6px #0009;
+}
+.seen {
+  background: var(--sea);
+  color: #0e2529;
+}
+.hunt .dot:not(:hover):not(:focus-visible) {
+  opacity: 0;
+}
+.hunt .scene {
+  cursor: crosshair;
+}
+dialog {
+  margin: auto;
+  width: min(620px, 96vw);
+  max-height: 93dvh;
+}
+dialog::backdrop {
+  background: #031216bc;
+  backdrop-filter: blur(4px);
+}
+.choice {
+  width: 100%;
+  margin: 4px 0;
+  text-align: left;
+}
+.crop {
+  border-radius: 10px;
+  height: 175px;
+  background-repeat: no-repeat;
+  background-size: 165% auto;
+}
+.notice {
+  border-left: 3px solid var(--sea);
+  padding: 10px 15px;
+  background: #081f26;
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--edge);
+  padding: 13px;
+  cursor: pointer;
+}
+input {
+  accent-color: var(--gold);
+  transform: scale(1.3);
+}
+label:has(:checked) {
+  background: #22454a;
+}
+.links {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+nav button,
+.links button {
+  font-size: 14px;
+  padding: 9px 11px;
+}
+@media (max-width: 880px) {
+  .scene {
+    min-width: 820px;
+  }
+  .wide .scene {
+    min-width: 1100px;
+  }
+  .hero {
+    background:
+      linear-gradient(0deg, #0e2b32 62%, transparent),
+      url("bed-0.jpg") center top/auto 44% no-repeat,
+      #0e2b32;
+    padding-top: 190px;
+  }
+  nav {
+    justify-content: start;
+    gap: 5px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  blockquote {
+    font-size: 20px;
+  }
+  .face {
+    width: 56px;
+  }
+  .crop {
+    height: 125px;
+  }
+  .quote {
+    gap: 9px;
+  }
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 8px 3px;
+  border-bottom: 1px solid var(--edge);
+}
+#interpret {
+  color: var(--sea);
+  margin: 12px 0;
+}

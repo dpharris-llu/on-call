@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Inside the Lab · On Call</title>
+  <link rel="stylesheet" href="lab.css" />
+  <header>
+    <a class="brand" href="#"><b>✳</b> On Call</a>
+    <nav>
+      <a href="#tour">Lab tour</a><a href="#case">Patient case</a
+      ><a href="#scope">Microscope</a><a href="#director">Director</a
+      ><a href="#careers">Careers</a>
+    </nav>
+  </header>
+  <main tabindex="-1"></main>
+  <footer>
+    Fictional teaching lab · Faculty review pending
+    <a href="#sources">Image credits & learning resources</a
+    ><button
+      onclick="
+        if (confirm('Clear this lab session?')) {
+          location.hash = '';
+          location.reload();
+        }
+      "
+    >
+      Restart
+    </button>
+  </footer>
+  <script src="lab.js"></script>
+  <script src="scope.js"></script>
+</html>

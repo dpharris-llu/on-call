@@ -1,6 +1,8 @@
 # On Call
 
 [Choose a shift](https://dpharris-llu.github.io/on-call/)
+[Inside the lab](https://dpharris-llu.github.io/on-call/laboratory/) includes a simulated slide viewer, blood count and quality review, surgical pathology and a laboratory management activity. See laboratory/#sources for image licenses. Run tests/laboratory.py against a local server via GAME_URL.
+
 [Behavioral health career discovery](https://dpharris-llu.github.io/on-call/careers/behavioral/) has seven mentor activities, a comparison tool and a local passport. Use #host for group demonstrations. The QR code in scan.png points to this GitHub Pages URL.
 
 [After the rain](https://dpharris-llu.github.io/on-call/home-visit/) follows a public health nurse through Elena’s apartment and a neighborhood walk. Four follow-ups illustrate decisions. All plans use the same fictional ED and inpatient counts. Run `GAME_URL=http://localhost:8093/ python3 tests/home_visit.py` with the server running.

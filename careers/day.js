@@ -61,7 +61,7 @@ function surprise() {
 }
 function home() {
   show(`<section class=hero><div><small>Healthcare careers &nbsp; / &nbsp; Student edition</small><h1>A Day in the<br>Life of<span>…</span></h1><p>One patient. Twelve people who make her day work. Whose shoes will you step into?</p>
- ${link("story", "Follow Maya →", "btn hot")} ${link("map", "Explore campus")} <a class=btn href="./behavioral/">Behavioral health →</a></div></section>
+ ${link("story", "Follow Maya →", "btn hot")} ${link("map", "Explore campus")} <a class=btn href="./behavioral/">Behavioral health →</a> <a class=btn href="../laboratory/#careers">Laboratory careers →</a></div></section>
  <div class=paths>${link("match", "<small>01 / Discover</small><h3>Start with what you like ↗</h3>", "path")}${link("browse", "<small>02 / Browse</small><h3>I have a job in mind ↗</h3>", "path")}${btn("surprise()", "<small>03 / Random</small><h3>Surprise me ↗</h3>", "path")}</div>`);
 }
 function map() {
@@ -143,7 +143,7 @@ function shadow(r, j = 0) {
      btn("choose(" + r.i + "," + j + "," + k + ",this)", task[k], "answer"),
    )
    .join("")}</div>
- <div id=reply role=status></div></div></section>${link("story", "← Back to Maya’s day", "plain")}`);
+ <div id=reply role=status></div>${r.i===4?'<a class=btn href="../laboratory/">Explore the clinical lab →</a>':""}</div></section>${link("story", "← Back to Maya’s day", "plain")}`);
 }
 function choose(i, j, k, b) {
   const r = roles[i],

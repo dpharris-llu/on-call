@@ -46,7 +46,7 @@ const due = () =>
 const pending = () =>
   Object.entries(data.answers).filter(([, v]) => !v.ok || v.conf === "Unsure");
 function home() {
-  return `<section class=hero><small>School of Medicine　 /　 Year 2</small><h1>Step 1<br>Preparation Center</h1><p>Hematology　·　01 / Anemia</p><p>Maya used to run five miles. Now she stops halfway up the library stairs. Follow her story from the first clue to the red cell.</p><div class=row>${link("case/0", "Meet Maya →", true)} ${link("practice", "Practice questions")}</div></section>
+  return `<small>Step 1 Preparation Center　 /　 Hematology</small><section class=opening><div><small>Morning rounds　 •　 Dr. Chen</small><h1>The library stairs</h1><p>Last month Maya ran five miles. Today she took the elevator.</p><div class=row>${btn("Join rounds with sound →", "startVisit()", "gold")} ${link("case/0", "Meet Maya →")} ${link("practice", "Practice questions")}</div></div></section>
 ${grid(paths.slice(1, 5), (p, i) => tile(p.toLowerCase(), "0" + (i + 1), p, ["12 lessons · 5 simulations", "8 patients · 30 visual tasks", "100 questions · 150 cards", "5 timed blocks"][i]))}
 <section><div class=row><h2>Your study record</h2>${link("review", "Review " + pending().length + " questions →")}</div>${Object.keys(data.answers).length} of 100 questions attempted <progress value="${Object.keys(data.answers).length}" max=100></progress><p>Practice and timed blocks share one bank. Reserve the blocks for a first attempt if you want unfamiliar questions.</p></section>`;
 }
@@ -645,6 +645,7 @@ function render(scroll = true) {
     location.replace("#block/" + id);
   }
   let screens = {
+    rounds: home,
     home,
     learn,
     investigate,

@@ -252,6 +252,7 @@ window.onresize = position;
 function units() {
   popup(`<small>On Call · Choose your profession</small><h2>Choose your shift</h2>
  <button class=case onclick="window.open('./careers/','_blank','noopener')"><small>Career Center · 12 mentors</small><b>A Day in the Life of…</b>Follow Maya through a hospital day →</button>
+ <button class=case onclick="location.href='./step1/'"><small>School of Medicine · Year 2</small><b>Step 1 Preparation Center</b>Hematology cases and practice blocks →</button>
  <button class=case onclick="location.href='./laboratory/'"><small>Pathology · Clinical laboratory science</small><b>Inside the lab</b>Specimens, equipment and consultation →</button>
  <button class=case onclick="window.open('./careers/behavioral/','_blank','noopener')"><small>Career Center · School of Behavioral Health</small><b>Shadow seven mentors</b>Meet Mateo and Elena →</button>
  <button class=case data-unit="behavioral" onclick="location.search='?unit=behavioral'"><small>Behavioral health · 3 perspectives</small><b>Before the next rain</b>Community clinic · Meet Elena →</button>

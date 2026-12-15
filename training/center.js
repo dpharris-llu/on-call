@@ -33,7 +33,7 @@ const title = "<small>Clinical Training Center · Medical terminology</small>";
 const meter = () =>
   `<progress max="12" value="${state.done.length}"></progress><div class=muted>${state.done.length} of 12 lessons passed · Best assessment ${state.best === null ? "—" : state.best + "/24"}</div>`;
 function home() {
-  show(`<section class=hero><small>On Call &nbsp; / &nbsp; Independent study</small><h1>Clinical<br>Training Center</h1><p>Build skills you can use in any clinical setting. Start here, at your own pace.</p><div>${link("course", "Enter medical terminology →", true)} <a class=btn href="../laboratory/#scope">Virtual microscope →</a></div></section>
+  show(`<section class=hero><small>On Call &nbsp; / &nbsp; Independent study</small><h1>Clinical<br>Training Center</h1><p>Build skills you can use in any clinical setting. Start here, at your own pace.</p><div>${link("course", "Enter medical terminology →", true)} <a class=btn href="../laboratory/#scope">Virtual microscope →</a> <a class=btn href="../step1/">Step 1 Preparation Center →</a></div></section>
  <section><small>Module 01 &nbsp; / &nbsp; All professions</small><div class=row><h2>Medical terminology</h2>${link("library", "Browse 72 terms")}${link("visual", "Visual assessment")}</div><p>Take a word apart, build it from memory and explain a chart entry to a patient.</p>${meter()}</section>`);
 }
 function overview() {

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Before the next rain · On Call</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #091c22;
+      color: #fffaf1;
+      font: 17px/1.5 system-ui;
+      --gold: #ffd095;
+      --mint: #9be1d2;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      padding: 14px 5%;
+      background: #06161b;
+    }
+    header strong {
+      font: bold 25px Georgia;
+    }
+    strong span,
+    small {
+      color: var(--gold);
+    }
+    small {
+      font: 700 12px/1.5 system-ui;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+    }
+    main {
+      width: min(1150px, 93%);
+      margin: 3vh auto;
+      min-height: 76vh;
+      outline: none;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 39% 1fr;
+      background: #102d34;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #315059;
+    }
+    aside {
+      background: #0b2228;
+    }
+    .photo {
+      background: url(../public-health/people.jpg) 66.66667% 0/400% 200%;
+      aspect-ratio: 1;
+    }
+    .bio {
+      padding: 22px;
+    }
+    article {
+      padding: clamp(20px, 3.5vw, 50px);
+      align-self: center;
+    }
+    h1,
+    h2,
+    h3,
+    blockquote {
+      font: normal clamp(28px, 3vw, 40px)/1.12 Georgia;
+      letter-spacing: -0.02em;
+      margin: 14px 0;
+    }
+    h1 {
+      font-size: clamp(44px, 5.6vw, 78px);
+      line-height: 1;
+    }
+    h3 {
+      font-size: 25px;
+    }
+    blockquote {
+      font-size: clamp(24px, 2.4vw, 32px);
+      line-height: 1.25;
+    }
+    p,
+    footer {
+      color: #bfd2d3;
+    }
+    footer {
+      font-size: 14px;
+    }
+    button,
+    a {
+      font: 600 16px/1.45 system-ui;
+      color: inherit;
+      border: 1px solid #47646b;
+      border-radius: 11px;
+      background: #193b43;
+      cursor: pointer;
+      padding: 12px 16px;
+      text-align: left;
+      text-decoration: none;
+      display: inline-block;
+      margin: 4px 0;
+    }
+    button:hover,
+    a:hover {
+      border-color: var(--gold);
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+    }
+    .cta {
+      background: var(--gold);
+      color: #10262a;
+    }
+    .choice {
+      width: 100%;
+    }
+    .cue,
+    em {
+      color: var(--mint);
+      font-style: normal;
+    }
+    .cue {
+      border-left: 3px solid var(--mint);
+      padding-left: 14px;
+      margin: 16px 0;
+    }
+    details {
+      border-top: 1px solid #496168;
+      padding: 14px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--gold);
+    }
+    .quiet {
+      font-size: 14px;
+      padding: 8px 12px;
+      background: none;
+    }
+    .bio p {
+      margin: 6px 0;
+    }
+    .bio h3 {
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      section {
+        display: block;
+      }
+      aside {
+        display: flex;
+        align-items: center;
+      }
+      .photo {
+        width: 32%;
+        flex: none;
+        border-radius: 14px;
+        margin-left: 12px;
+      }
+      .bio {
+        padding: 14px;
+        font-size: 14px;
+      }
+      header strong {
+        font-size: 21px;
+      }
+      main {
+        margin: 12px auto;
+      }
+      header,
+      footer {
+        padding: 10px 4%;
+      }
+      body {
+        font-size: 16px;
+      }
+      article {
+        padding: 18px;
+      }
+      .quiet {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header>
+    <strong><span>✳</span> On Call</strong><small>Behavioral health</small
+    ><button class="quiet" onclick="intro()">Restart</button>
+  </header>
+  <main tabindex="-1"></main>
+  <footer>
+    Fictional teaching case · Faculty review pending · No personal data
+    collected <button class="quiet" onclick="faculty()">Faculty guide</button>
+  </footer>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      roles = [
+        "Social work",
+        "Clinical psychology",
+        "Marriage & family therapy",
+      ];
+    let role, historyLog, repair, focus, plan, previous;
+    const btn = (f, t, c = "choice") =>
+      `<button class="${c}" onclick="${f}">${t}</button>`;
+    function show(html, cue = "She keeps her phone face down on her knee.") {
+      $("main").innerHTML =
+        `<section><aside><div class=photo role=img aria-label="Portrait of Elena"></div><div class=bio><h3>Elena</h3><p>Parent of three · Arroyo</p><button class=quiet onclick="$('#cue').hidden=false">Observe demeanor</button><p hidden class=cue id=cue>${cue}</p></div></aside><article>${html}</article></section>`;
+      $("main").focus({ preventScroll: true });
+      scrollTo(0, 0);
+    }
+    function intro() {
+      show(
+        `<small>Community clinic · 3 minute case</small><h1>Before the<br>next rain</h1><p>Mateo has been back to the emergency department for asthma. His mother, Elena, has missed two counseling appointments. Today she has ten minutes before her bus.</p><blockquote>“Are you going to write down that I’m a bad mom?”</blockquote><p>You’re a supervised trainee in a private room. Privacy and its limits have been explained. Your task is to understand what matters to Elena and agree on one next step.</p><small>Choose your perspective</small>${roles.map((r, i) => btn("start(" + i + ")", r + " →")).join("")}`,
+      );
+    }
+    const openings = [
+      "“What’s made it hard to keep your appointments?”",
+      "“It sounds like you’re worried about how we see you. What would you like me to understand?”",
+      "“We have ten minutes. Can we start with a schedule you can stick to?”",
+    ];
+    const reactions = [
+      "“I take two buses. If I miss the second one, I lose an hour of pay.”",
+      "“I’m trying so hard. Every time it rains I’m up all night checking on Mateo.”",
+      "“I already have a schedule. I should probably go.”",
+    ];
+    function start(i) {
+      role = i;
+      historyLog = [];
+      repair = false;
+      focus = -1;
+      plan = -1;
+      show(
+        `<small>01 / 03 · ${roles[i]}</small><h2>How do you open?</h2><blockquote>“Are you going to write down that I’m a bad mom?”</blockquote>${openings.map((a, j) => btn("openCase(" + j + ")", a)).join("")}`,
+        "She holds her breath and watches your pen.",
+      );
+    }
+    function openCase(i) {
+      historyLog.push([openings[i], reactions[i]]);
+      show(
+        `<small>Elena responds</small><blockquote>${reactions[i]}</blockquote>${i === 2 ? btn("fix()", "“I jumped ahead. I’m sorry. Would you like to start over, or stop here?”") + btn("endEarly()", "“We can stop. Would you like a way to reach us later?”") : btn("explore()", i === 0 ? "“That’s a lot to manage. What else are you carrying?”" : "“What happens on those nights?”")}${btn("start(role)", "Try another opening", "quiet")}`,
+        [
+          "She points to the time on her phone.",
+          "She puts her phone down and leans forward.",
+          "She reaches for her bag.",
+        ][i],
+      );
+    }
+    function fix() {
+      repair = true;
+      historyLog.push([
+        "Acknowledge the rushed start and offer a choice.",
+        "“Okay. Just let me tell you what happened.”",
+      ]);
+      show(
+        "<small>Repairing the conversation</small><blockquote>“Okay. Just let me tell you what happened.”</blockquote>" +
+          btn("explore()", "“I’m listening. Where would you like to begin?”"),
+        "She sets her bag down but keeps hold of the strap.",
+      );
+    }
+    function endEarly() {
+      historyLog.push([
+        "Offer to stop.",
+        "“Just give me the number. Please don’t call me at work.”",
+      ]);
+      show(
+        "<small>Elena chooses to leave</small><blockquote>“Just give me the number. Please don’t call me at work.”</blockquote><p>You give her the clinic number and honor her contact preference. What remains unknown? How would you document her choice without assigning blame?</p>" +
+          btn("debrief()", "Review conversation →", "cta"),
+      );
+    }
+    const questions = [
+      [
+        "“If we had time to change one thing this week, what would you choose?”",
+        "“The refill sat there nine days. The pharmacy closes before my shift ends. Could someone ask about delivery?”",
+        "Medication access",
+        "Ask the pharmacy together about delivery, with Elena’s permission.",
+        "“I can stay while we call. Please just ask about the delivery options.”",
+      ],
+      [
+        "“When you’re awake at night, what do you notice the next day?”",
+        "“I’m so tired I keep losing my place at work. I want help with the worry, but daytime appointments cost me pay.”",
+        "Sleep and daily functioning",
+        "Check for an evening appointment to explore the worry and sleep disruption.",
+        "“An evening would work. I’d like to talk about getting through those nights.”",
+      ],
+      [
+        "“When Mateo has a hard night, what happens between you and your sister?”",
+        "“She gets him ready for school. I keep texting to check on him. She thinks I don’t trust her. Then we argue.”",
+        "Family relationships",
+        "Help Elena rehearse a check-in request before she decides whether to involve her sister.",
+        "“I could ask her to send one message after breakfast. Let me try saying it first.”",
+      ],
+    ];
+    function explore() {
+      const line = [
+        "“The bedroom wall gets wet when it rains. I’m scared a complaint could cost us the apartment.”",
+        "“The wall by his bed gets wet. I listen for his breathing all night. Please don’t call the landlord.”",
+        "“The wall gets wet when it rains. I’m afraid of losing our apartment. Please don’t put my name in a complaint.”",
+      ][historyLog[0][0] === openings[0] ? 0 : repair ? 2 : 1];
+      historyLog.push(["Invite Elena to tell her story.", line]);
+      show(
+        `<small>02 / 03 · ${roles[role]}</small><blockquote>${line}</blockquote><p>“We won’t contact the landlord today. What would help most right now?”</p><small>Choose a follow-up · ${questions[role][2]} is your starting lens</small>${[role, (role + 1) % 3, (role + 2) % 3].map((i) => btn("learn(" + i + ")", questions[i][0])).join("")}`,
+        "She lowers her voice when she mentions the apartment.",
+      );
+    }
+    function learn(i) {
+      focus = i;
+      const q = questions[i];
+      historyLog.push(q.slice(0, 2));
+      show(
+        `<small>03 / 03 · ${q[2]}</small><blockquote>${q[1]}</blockquote><p>Her bus is due soon. Which step will you offer?</p>${questions.map((p, k) => btn("offer(" + k + ")", p[3])).join("")}`,
+        "She checks the bus timetable, then looks back at you.",
+      );
+    }
+    function offer(i) {
+      const ok = i === focus,
+        line = ok
+          ? questions[i][4]
+          : "“That might help another day. Can we stay with what I just asked about?”";
+      historyLog.push([questions[i][3], line]);
+      if (ok) plan = i;
+      show(
+        `<small>${ok ? "A shared plan" : "Pause and listen"}</small><blockquote>${line}</blockquote>${ok ? "<p>You confirm the next step and her request for privacy. The housing concern remains open for follow-up.</p>" + btn("debrief()", "Debrief the encounter →", "cta") : btn("offer(" + focus + ")", "“You’re right. Let’s come back to that.” " + questions[focus][3])}`,
+        ok
+          ? "She repeats the plan in her own words."
+          : "She shakes her head and pauses.",
+      );
+    }
+    function debrief() {
+      const opening = openings.indexOf(historyLog[0][0]);
+      const recap =
+        roles[role] +
+        " · " +
+        (plan < 0 ? "Elena chose to stop" : questions[plan][2]);
+      show(`<small>Faculty debrief · ${roles[role]}</small><h2>What did your question make possible?</h2><p>${["You learned about transportation and lost wages. How might you also acknowledge her fear of judgment?", "Reflecting her fear opened a conversation about nighttime worry. What else could explain disrupted sleep?", "The schedule came before her story. She began to disengage."][opening]} ${repair ? "Acknowledging the misstep gave Elena a choice about continuing." : ""}</p>
+ <div class=cue>${plan < 0 ? "Elena chose to leave. Respecting a boundary can preserve a future conversation." : questions[plan][3]}</div>
+ ${historyLog.some((x) => x[1].includes("another day")) ? "<p>Elena redirected your first proposal. What part of her request did it miss?</p>" : ""}
+ ${previous ? "<p>Previous visit · " + previous + "<br>This visit · " + recap + "</p>" : ""}
+ <details open><summary>Review your conversation</summary>${historyLog.map(([q, a]) => "<p>" + q + "<br><em>" + a + "</em></p>").join("")}</details>
+ <p>What would you bring to supervision? Identify one observation, one hypothesis and one thing you still need to ask. This brief exchange cannot establish a diagnosis.</p>
+ ${btn("intro()", "Replay from another perspective", "cta")} ${btn("faculty()", "Faculty guide", "quiet")}`);
+      previous = recap;
+    }
+    function faculty() {
+      show(`<small>School of Behavioral Health · Discussion prototype</small><h2>One family, three perspectives</h2><p>Ask two learners to try different openings. Pause after Elena responds. Which words changed her willingness to continue?</p>
+ <details open><summary>Social work</summary><p>Explore housing, income and access. What permission would you need before contacting another organization?</p></details>
+ <details open><summary>Clinical psychology</summary><p>Distinguish worry, sleep disruption and functional impact. What information is missing before forming a clinical impression?</p></details>
+ <details open><summary>Marriage & family therapy</summary><p>Trace the sequence of checking, misunderstanding and conflict. How could you invite another perspective with Elena’s consent?</p></details>
+ <p>Look for observable skills. Did the learner reflect a concern, respect a boundary and agree on a feasible next step? Discuss where the learner repaired a misstep.</p>
+ <p>These scripted branches illustrate possible responses. They do not predict a client’s behavior or assess clinical competence.</p>
+ ${btn("intro()", "Begin case →", "cta")} <a class=quiet href="https://dpharris-llu.github.io/on-call/public-health/">Meet Elena in public health ↗</a>`);
+    }
+    intro();
+  </script>
+</html>

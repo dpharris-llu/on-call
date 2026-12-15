@@ -1,6 +1,8 @@
 # On Call
 
 [Choose a shift](https://dpharris-llu.github.io/on-call/)
+[Public Health Practice](https://dpharris-llu.github.io/on-call/public-health/) starts The Missing Inhalers, a fictional community assessment. Model assumptions appear in the debrief.
+
 [Clinical Training Center](https://dpharris-llu.github.io/on-call/training/) is independent of clinical shifts. The first module includes 12 medical terminology lessons. Progress is local to the browser. Run `python3 tests/training.py` with the server running.
 
 

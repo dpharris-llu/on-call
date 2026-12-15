@@ -31,3 +31,11 @@ GitHub Pages serves the root of main. No bundler, API or secrets are required. S
 - assets/ holds individual JPEGs. To change one picture, replace its file and check the hotspot coordinates. Image paths resolve relative to the site root via js/start.js.
 
 Keep sequential changes to scripts and their JSON in one release. After deployment confirm the Pages build succeeded and use the public links above. To roll back, revert the release commit on main and verify the Pages build again.
+
+## Ophthalmology teaching references
+
+- [National Eye Institute, Retinal Detachment](https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinal-detachment) covers symptoms, urgent evaluation and dilated examination.
+- [American Society of Retina Specialists, Retinal Detachment](https://www.asrs.org/patients/retinal-diseases/6/retinal-detachment) covers retinal tears, risk factors, OCT and repair.
+- [American Family Physician, Eye Emergencies](https://www.aafp.org/pubs/afp/issues/2020/1101/p539.html) discusses assessment and referral.
+
+The patient, exam results, interaction sequence and handoff criteria are fictional teaching choices. The portrait is illustrative. This scenario awaits ophthalmology faculty review.

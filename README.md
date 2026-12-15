@@ -8,6 +8,7 @@ Fictional teaching simulations for discussion. Clinical and local faculty review
 | --- | --- | --- |
 | [Emergency](https://dpharris-llu.github.io/on-call/?unit=ed) | Registered nurse | Maria Alvarez |
 | [Medical ward](https://dpharris-llu.github.io/on-call/?unit=ward) | Registered nurse | Leon Brooks |
+| [Cardiology](https://dpharris-llu.github.io/on-call/?unit=cardio) | Cardiologist | Emi Tanaka |
 | [Medical ward consult](https://dpharris-llu.github.io/on-call/?unit=rt) | Respiratory therapist | Leon Brooks |
 | [Blantyre ward](https://dpharris-llu.github.io/on-call/?unit=blantyre) | Registered nurse | Thandiwe Banda |
 

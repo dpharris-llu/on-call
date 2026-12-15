@@ -1,0 +1,231 @@
+{
+  "wardLine": "“I’m fine sitting here. Could it just have been the heat?”",
+  "actions": {
+    "team": [
+      "Call urgent team",
+      "Grace brings the urgent response team for bedside assessment."
+    ],
+    "vitals": [
+      "Assess stability",
+      "Alert, no current chest pain or dyspnea. BP 128/72, pulse 76 regular, RR 16, SpO₂ 97% on room air."
+    ],
+    "exam": [
+      "Cardiac exam",
+      "Harsh late-peaking systolic murmur at the right upper sternal border radiating to both carotids. Soft A2, delayed carotid upstroke. Lungs clear."
+    ],
+    "ecg": [
+      "Review ECG and telemetry",
+      "Sinus rhythm, LV hypertrophy. No acute ischemic changes or captured arrhythmia. Intermittent arrhythmia remains possible."
+    ],
+    "labs": [
+      "Review labs",
+      "Hemoglobin and electrolytes within reference ranges. Serial high-sensitivity troponins below the assay threshold for myocardial injury."
+    ],
+    "support": [
+      "Arrange monitoring",
+      "Grace confirms telemetry, assisted mobility and immediate review for recurrent symptoms or instability."
+    ],
+    "echo": [
+      "Request urgent echocardiogram",
+      "Later that morning · Calcified aortic valve. Peak velocity 4.6 m/s, mean gradient 49 mmHg, area 0.7 cm². LVEF 62%."
+    ],
+    "interpret": [
+      "Interpret findings",
+      "Symptomatic severe high-gradient aortic stenosis with preserved ejection fraction."
+    ],
+    "plan": [
+      "Choose management",
+      "You recommend continued monitored care and urgent multidisciplinary valve evaluation for replacement."
+    ],
+    "repeat": [
+      "Reassess",
+      "No recurrent symptoms at rest. BP 124/70. Telemetry remains sinus. Grace confirms assisted mobility."
+    ]
+  },
+  "questions": [
+    [
+      "change",
+      "Explore",
+      "Walk me through what happened.",
+      "“Halfway up the stairs my chest tightened, my vision darkened and I had to sit down. It cleared in minutes.”"
+    ],
+    [
+      "pattern",
+      "Explore",
+      "Has anything similar happened before?",
+      "“For months I’ve been breathless walking uphill. Yesterday was the first time I almost passed out.”",
+      "change"
+    ],
+    [
+      "history",
+      "History",
+      "Any recent medicine changes or palpitations?",
+      "“No racing heartbeat. Same blood pressure pill and statin for years.”"
+    ],
+    [
+      "family",
+      "History",
+      "Has anyone in your family had heart problems?",
+      "“Dad had a heart attack in his seventies. No sudden deaths that I know of.”"
+    ],
+    [
+      "reflect",
+      "Connect",
+      "It sounds like getting back to your routine matters.",
+      "“My students have an art show Friday. I promised I’d be there.”"
+    ],
+    [
+      "quiet",
+      "Listen",
+      "Pause and give Emi time.",
+      "She takes a breath and looks at her sketchbook."
+    ],
+    [
+      "explain",
+      "Connect",
+      "Your heart valve is very narrow. That can limit blood flow on stairs. Can we talk about a valve team review?",
+      "“Yes. Does that mean open surgery? I live alone.”",
+      "interpret"
+    ],
+    [
+      "options",
+      "Connect",
+      "A catheter procedure or surgery may be possible. The team will review your anatomy, health and preferences with you.",
+      "“I’d like my niece involved. She’s my only ride to appointments.”",
+      "explain"
+    ],
+    [
+      "permission",
+      "Permission",
+      "May we involve your niece and ask about travel support?",
+      "“Yes, please. Call her with me.”",
+      "options"
+    ]
+  ],
+  "environment": "california",
+  "images": ["ward", "emi", "ward-map"],
+  "scenes": [
+    {
+      "level": "Ward",
+      "title": "Medical ward",
+      "description": "Grace has the referral for Room 314. Ask what prompted the consult.",
+      "destination": "Meet Grace",
+      "point": [21, 42],
+      "extra": ["Handoff", ""],
+      "observations": [
+        [
+          20,
+          34,
+          "Grace",
+          "“She wants to know if she can go back to teaching tomorrow.”"
+        ],
+        [38, 48, "Workstation", ""],
+        [70, 38, "Corridor", "Visitors use the east elevators."]
+      ]
+    },
+    {
+      "level": "Room",
+      "title": "Room 314",
+      "description": "Emi sits upright with a sketchbook nearby. She says she feels fine now.",
+      "destination": "Approach Emi",
+      "point": [23, 37],
+      "extra": [
+        "Referral",
+        "Emi Tanaka, 73. Near-syncope climbing stairs yesterday. Hypertension and hyperlipidemia. No known valve disease. No prior echo on file."
+      ],
+      "observations": [
+        [18, 25, "Posture", "Emi is sitting comfortably at rest."],
+        [
+          73,
+          54,
+          "Sketchbook",
+          "A sketchbook rests on the table. Ask before looking."
+        ],
+        [89, 23, "Window", "The courtyard is busy this morning."]
+      ]
+    },
+    {
+      "level": "Patient",
+      "title": "Emi Tanaka",
+      "description": "",
+      "destination": "",
+      "point": [0, 0],
+      "extra": ["", ""],
+      "observations": [
+        [18, 23, "Demeanor", "She furrows her brow. Ask about her concerns."],
+        [30, 44, "Breathing", "She speaks comfortably at rest."],
+        [41, 63, "Hands", "Her hands rest on the blanket."]
+      ]
+    }
+  ],
+  "overrides": {
+    "0": {
+      "level": "World",
+      "title": "The afternoon shift",
+      "description": "You are the cardiologist on call. The hospitalist requests an opinion on an episode of near-fainting. Meet Grace on level 3.",
+      "destination": "Southern California",
+      "point": [44, 48],
+      "extra": [
+        "Assignment",
+        "Arroyo Valley Medical Center · Medical ward, level 3."
+      ],
+      "observations": [
+        [
+          29,
+          39,
+          "Pacific Ocean",
+          "Marine air moderates coastal temperatures. Inland areas can stay much hotter."
+        ],
+        [
+          57,
+          33,
+          "North America",
+          "The assignment is in the United States. Insurance coverage and access to care vary. Ask about the patient’s experience."
+        ],
+        [
+          51,
+          70,
+          "Local time",
+          "The valley follows Pacific time. Sunset is after 8 PM today."
+        ]
+      ]
+    },
+    "3": {
+      "level": "Institution",
+      "title": "Arroyo Valley Medical Center",
+      "description": "Pass the emergency entrance and take the main elevators to level 3.",
+      "destination": "Medical ward",
+      "point": [59, 58],
+      "extra": [
+        "Ride desk",
+        "Social work can check for a ride for two. Availability needs confirmation."
+      ],
+      "observations": [
+        [
+          20,
+          43,
+          "Palm trees",
+          "The grounds crew finished pruning the entrance palms yesterday."
+        ],
+        [
+          38,
+          66,
+          "Volunteer",
+          "“We can arrange interpretation. Ask each person which language they prefer.”"
+        ],
+        [
+          75,
+          43,
+          "Reception",
+          "The ride desk closes at 5 PM. After hours, the social worker handles transportation requests."
+        ]
+      ]
+    }
+  },
+  "person": "Emi Tanaka",
+  "room": "Room 314",
+  "charge": "Grace",
+  "brief": "<small>09:00 · Cardiology · Room 314</small><h2>Halfway up the stairs</h2><p>Dr. Shah, hospitalist</p><p>“Emi Tanaka nearly fainted climbing stairs yesterday. She feels well at rest. Please assess her risk, investigate a possible cardiac cause, and advise me before we consider discharge.”</p><p>Discuss your recommendation with Emi and call me with the findings, immediate safety plan and follow-up.</p>",
+  "identity": "Emi Tanaka · 14 June 1952",
+  "role": "Cardiologist"
+}

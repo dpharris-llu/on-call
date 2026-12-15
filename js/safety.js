@@ -82,11 +82,13 @@ function safeMove(el) {
   let k = el.dataset.safe,
     v = visit,
     msg = "",
-    id = bl
-      ? "Thandiwe Banda · 12 March 1981"
-      : ward
-        ? "Leon Brooks · 12 March 1953"
-        : "Maria Alvarez · 19 May 1971";
+    id = cardio
+      ? scenario.identity
+      : bl
+        ? "Thandiwe Banda · 12 March 1981"
+        : ward
+          ? "Leon Brooks · 12 March 1953"
+          : "Maria Alvarez · 19 May 1971";
   if (bl && !v.safe && k !== "safe") {
     v.closeCall = true;
     msg =
@@ -240,7 +242,9 @@ function doorChoice(b) {
       bl
         ? "She is reaching for the bed edge. “I need to get up.”"
         : ward
-          ? "Leon is sitting upright and breathing hard."
+          ? cardio
+            ? "Emi sits upright, talking with Grace."
+            : "Leon is sitting upright and breathing hard."
           : "Maria looks toward the door.",
       "Standard precautions. No additional isolation posted. Select PPE based on exposure.",
       "Hands clean. Touching the surroundings may require cleaning again.",

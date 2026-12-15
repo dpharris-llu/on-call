@@ -34,6 +34,7 @@ function assignment() {
   );
 }
 function act(id, confirmed = false) {
+  if (cardio && ["interpret", "plan"].includes(id)) return decideCardiac(id);
   if (rt && id === "oxygen" && !confirmed) return respiratoryChoice();
   if (has(id) || complete) return;
   let [q, line] = actions[id] || questions.find((x) => x[0] === id).slice(2);
@@ -54,6 +55,8 @@ function act(id, confirmed = false) {
   render();
 }
 function encounter() {
+  if (cardio && complete)
+    return '<small>Room 314 · Consult complete</small><h1>Shift complete</h1><p>Dr. Shah confirms the monitoring plan and valve team referral. Emi remains on the ward.</p><button onclick="debrief()">Review consult</button>';
   if (complete && rt)
     return '<small>Room 312 · Consult complete</small><h1>Shift complete</h1><p>Grace confirmed your monitoring plan. Leon remains on the ward.</p><button onclick="debrief()">Review consult</button>';
   if (complete)
@@ -79,8 +82,9 @@ function encounter() {
   if (has("team") && has("vitals") && has("exam")) ids.push("update");
   if (has("update")) ids.push("repeat");
   if (has("consent")) ids.push("consult");
+  if (cardio) ids = cardiacOptions();
   if (rt) ids = respiratoryOptions();
-  return `<small>${scenario.room} · Inpatient · ${log.length} actions</small><h1>${scenario.person}</h1><p class=say>${wardLine}</p><div class=clinical>${rt && has("oxygen") && !has("repeat") ? "On oxygen · Reassessment due" : scenario.status[has("repeat") ? 0 : has("vitals") ? 1 : 2]}<div class=tools><button onclick="chart()">Chart</button>${ids
+  return `<small>${scenario.room} · Inpatient · ${log.length} actions</small><h1>${scenario.person}</h1><p class=say>${wardLine}</p><div class=clinical>${cardio ? cardiacStatus() : rt && has("oxygen") && !has("repeat") ? "On oxygen · Reassessment due" : scenario.status[has("repeat") ? 0 : has("vitals") ? 1 : 2]}<div class=tools><button onclick="chart()">Chart</button>${ids
     .filter((id) => !has(id))
     .map(
       (id) =>
@@ -88,9 +92,10 @@ function encounter() {
     )
     .join(
       "",
-    )}</div></div><div class=tools>${["Next", ...new Set(available.map((x) => x[1]))].map((g) => `<button aria-pressed="${viewTab === g}" onclick="viewTab='${g}';render()">${g}</button>`).join("")}</div>${opts.map(([id, g, q]) => `<button class=option data-action="${id}" onclick="act('${id}')"><span>${g}</span>${q}</button>`).join("")}${strain >= 3 ? '<button onclick="strain=0;viewTab=&quot;Next&quot;;wardLine=&quot;The patient rests, then nods to continue.&quot;;render()">Pause and listen</button>' : ""}<div class=tools><button onclick="popup(&quot;<p>What has changed from baseline? Who needs to know now? What will you recheck?</p>&quot;)">Coach</button><button onclick="go(5)">Step away</button><button class=go onclick="report()">Give handoff</button><button onclick="debrief()">Debrief</button></div>`;
+    )}</div></div><div class=tools>${["Next", ...new Set(available.map((x) => x[1]))].map((g) => `<button aria-pressed="${viewTab === g}" onclick="viewTab='${g}';render()">${g}</button>`).join("")}</div>${opts.map(([id, g, q]) => `<button class=option data-action="${id}" onclick="act('${id}')"><span>${g}</span>${q}</button>`).join("")}${strain >= 3 ? '<button onclick="strain=0;viewTab=&quot;Next&quot;;wardLine=&quot;The patient rests, then nods to continue.&quot;;render()">Pause and listen</button>' : ""}<div class=tools><button onclick="popup(&quot;<p>What has changed from baseline? Who needs to know now? What will you recheck?</p>&quot;)">Coach</button><button onclick="go(5)">Step away</button><button class=go onclick="report()">${cardio ? "Call hospitalist" : "Give handoff"}</button><button onclick="debrief()">Debrief</button></div>`;
 }
 function report() {
+  if (cardio) return cardiacReport();
   if (rt && !has("update"))
     return popup(
       "<h2>Grace · RN</h2><p>Before you finish the consult, I need the respiratory assessment, verified oxygen response and confirmation that the team received your update.</p>",
@@ -141,6 +146,7 @@ function transfer() {
   debrief();
 }
 function debrief() {
+  if (cardio) return cardiacReview();
   if (rt) return respiratoryReview();
   const early = log.findIndex((x) => x.id === "team");
   popup(

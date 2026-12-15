@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 base=os.getenv('GAME_URL','http://127.0.0.1:8093/')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=shutil.which('chromium'))
- for unit in ['ed','ward','blantyre','rt']:
+ for unit in ['ed','ward','blantyre','rt','cardio']:
   for w in [390,1300]:
    t=b.new_page(viewport={'width':w,'height':860})
    errors=[]
@@ -24,7 +24,15 @@ with sync_playwright() as p:
    t.click('section .go')
    for k in (['touch','safe'] if unit=='blantyre' and w!=1300 else [])+['intro','curtain','name','band']+(['fix'] if unit=='blantyre' else [])+['rub','touch']:t.click('[data-safe='+k+']')
    print(unit,t.inner_text('h1'))
-   if unit=='rt':
+   if unit=='cardio':
+    t.click('text=Call hospitalist');assert 'in progress' in t.inner_text('dialog');t.click('dialog form button')
+    for a in ['vitals','change','exam','support','ecg','labs','echo','interpret','plan','repeat','explain']:
+     t.click('[data-action='+a+']')
+     if a in ['interpret','plan']:
+      good=int(a=='interpret');t.locator('[data-choice]').nth(1-good).click();assert t.inner_text('#advice');t.locator('[data-choice]').nth(good).click()
+    t.click('text=Call hospitalist')
+    for i in range(3):t.check('#r'+str(i))
+   elif unit=='rt':
     for a in ['team','vitals','exam','support','order','oxygen']:t.click('[data-action='+a+']')
     t.locator('#paper .option').first.click();assert t.inner_text('#feedback')
     t.locator('#paper .option').nth(1).click()
@@ -41,7 +49,7 @@ with sync_playwright() as p:
      if a in ['test','protocol']:t.click('#ready')
     t.click('text=Give handoff')
     for k in 'sbar':t.check('input[value='+k+']')
-   t.click('text=Give report');print(t.inner_text('h1'),t.evaluate('document.body.scrollWidth'));assert 'Safety decisions' in t.inner_text('dialog')
+   t.click('text=Send report' if unit=='cardio' else 'text=Give report');print(t.inner_text('h1'),t.evaluate('document.body.scrollWidth'));assert 'Safety decisions' in t.inner_text('dialog')
    assert t.inner_text('h1')=='Shift complete'
    assert not errors,errors
    t.evaluate("Promise.all(pics.map(async src=>{let image=new Image();image.src=src;await image.decode()}))")

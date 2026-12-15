@@ -1,8 +1,15 @@
 // All paths resolve relative to the HTML page, including on GitHub Pages project sites.
 const $ = (selector) => document.querySelector(selector);
-const routes = { ed: "maria", ward: "leon", rt: "leon", blantyre: "thandiwe" };
+const routes = {
+  cardio: "emi",
+  ed: "maria",
+  ward: "leon",
+  rt: "leon",
+  blantyre: "thandiwe",
+};
 const requested = new URLSearchParams(location.search).get("unit");
 const unit = Object.hasOwn(routes, requested) ? requested : "ed";
+const cardio = unit === "cardio";
 const rt = unit === "rt";
 const bl = unit === "blantyre",
   ward = unit !== "ed";
@@ -65,6 +72,7 @@ async function start() {
     $("#plan button:nth-of-type(3)").remove();
   }
   await loadScript("navigation");
+  if (cardio) await loadScript("cardiology");
   await loadScript(ward ? "inpatient" : "emergency");
   await loadScript("safety");
   render();

@@ -61,7 +61,7 @@ const chenTranscript = "Good morning. I’m Dr. Chen, your attending pathologist
 function showBriefing(){
   $("page").innerHTML = `<div class="row"><small>Morning rounds　 /　 Pathology</small>
   <div class=push>${btn("Skip to interview →","interviewMaya()")}</div></div>
-  <video id="briefing" controls playsinline aria-label="Dr. Chen introduces Maya" style="display:block;width:100%;max-height:66vh;margin:16px auto;border-radius:16px;background:black">
+  <video id="briefing" poster="chen.jpg" controls playsinline aria-label="Dr. Chen introduces Maya" style="display:block;width:100%;max-height:66vh;margin:16px auto;border-radius:16px;background:black">
   <source src="maya-intro.mp4" type="video/mp4">
   <track kind="captions" src="maya-intro.vtt" srclang="en" label="English" default>
   </video><div class=row><strong>Dr. Chen · Attending pathologist</strong>
@@ -128,7 +128,7 @@ function sessionScene() {
               })
               .join("") +
             "<small>Illustrative reference intervals at right</small></div>"
-          : '<div style="overflow:hidden;border-radius:16px"><img src="rounds.jpg" style="transform:scale(1.7);transform-origin:100% 25%" alt="Maya at her consultation"></div>';
+          : '<div style="overflow:hidden;border-radius:16px"><img src="rounds.jpg?v=chen2" style="transform:scale(1.7);transform-origin:100% 25%" alt="Maya at her consultation"></div>';
   let k = s > 3 ? s - 1 : s;
   let menu =
     s === 5

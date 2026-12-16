@@ -296,7 +296,7 @@ button:disabled {
   min-height: clamp(420px, 48vw, 560px);
   background:
     linear-gradient(0deg, #05171d 1%, #05171dc9 24%, transparent 63%),
-    url(rounds.jpg) center 28% / cover;
+    url(rounds.jpg?v=chen2) center 28% / cover;
   padding: clamp(18px, 4vw, 44px);
 }
 .opening h1 {

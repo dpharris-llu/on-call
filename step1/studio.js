@@ -61,7 +61,7 @@ function loadReading(i, file) {
 }
 function studio() {
   return `<small>On Call　 /　 Casting room</small><h1>Dr. Chen’s voice</h1>
-<div class="split audition"><div><img src="rounds.jpg" alt="Dr. Chen and Maya"><p>“${introText}”</p></div>
+<div class="split audition"><div><img src="rounds.jpg?v=chen2" alt="Dr. Chen and Maya"><p>“${introText}”</p></div>
 <div><small>Morning rounds　 /　 Take 01</small><h2>Listen for the pause</h2><p>Does the last question give you room to think? Compare Kokoro’s introduction with three public ElevenLabs demos. Each demo uses its own script.</p>
 <p id=selection role=status>${favorite()} · ${imports.has(favorite()) ? "Custom introduction ready for this tab" : "Current preference"}</p>
 ${btn("Try in rounds →", "startVisit(true)", "gold")}</div></div>

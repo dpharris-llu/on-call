@@ -64,7 +64,7 @@ function studio() {
 <div class="split audition"><div><img src="rounds.jpg" alt="Dr. Chen and Maya"><p>“${introText}”</p></div>
 <div><small>Morning rounds　 /　 Take 01</small><h2>Listen for the pause</h2><p>Does the last question give you room to think? Compare Kokoro’s introduction with three public ElevenLabs demos. Each demo uses its own script.</p>
 <p id=selection role=status>${favorite()} · ${imports.has(favorite()) ? "Custom introduction ready for this tab" : "Current preference"}</p>
-${btn("Try in rounds →", "startVisit()", "gold")}</div></div>
+${btn("Try in rounds →", "startVisit(true)", "gold")}</div></div>
 <div class="grid audition">${candidates
     .map(
       (
@@ -76,5 +76,5 @@ ${btn("Try in rounds →", "startVisit()", "gold")}</div></div>
 ${i ? `<label>Import introduction<input type=file accept="audio/mpeg" onchange="loadReading(${i},this.files[0])"></label>` : ""}</div>`,
     )
     .join("")}</div>
-<section><h2>Use the same script</h2><p><a href="private-audition.html" download>Download the private audition tool ↓</a> and open it on your computer. Generate an MP3 with your ElevenLabs account, then import it under the matching voice above. Generation uses account credits.</p><p>Only the voice preference persists. An imported file stays in this tab until refresh and replaces only the opening line in your preview. Without an import, rounds use Kokoro. Public demos never play during the case.</p></section>`;
+<section><h2>Use the same script</h2><p><a href="private-audition.html" download>Download the private audition tool ↓</a> and open it on your computer. Generate an MP3 with your ElevenLabs account, then import it under the matching voice above. Generation uses account credits.</p><p>Only the voice preference persists. An imported file stays in this tab until refresh and replaces only the opening line in your preview. Without an import, this preview uses Kokoro. Regular rounds open with the Synthesia video. Public demos never play during the case.</p></section>`;
 }

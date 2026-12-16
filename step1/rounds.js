@@ -57,19 +57,48 @@ const guidance = [
   ],
 ];
 let visit;
-function startVisit() {
+const chenTranscript = "Good morning. I’m Dr. Chen, your attending pathologist. Today, I’d like you to meet Maya. She’s a 20-year-old collegiate runner who has been experiencing progressive fatigue. Before we look at her laboratory results, what would you like to know?";
+function showBriefing(){
+  $("page").innerHTML = `<div class="row"><small>Morning rounds　 /　 Pathology</small>
+  <div class=push>${btn("Skip to interview →","interviewMaya()")}</div></div>
+  <video id="briefing" controls playsinline aria-label="Dr. Chen introduces Maya" style="display:block;width:100%;max-height:66vh;margin:16px auto;border-radius:16px;background:black">
+  <source src="maya-intro.mp4" type="video/mp4">
+  <track kind="captions" src="maya-intro.vtt" srclang="en" label="English" default>
+  </video><div class=row><strong>Dr. Chen · Attending pathologist</strong>
+  <span class=push id=handoff role=status>Maya’s interview follows the introduction.</span></div>
+  <details id=spoken><summary>Read the introduction</summary><p>${chenTranscript}</p></details>`;
+  scrollTo(0,0);
+  const clip=$("briefing");
+  clip.onended=interviewMaya;
+  clip.play().catch(()=>{
+    if(!clip.isConnected)return;
+    $("spoken").open=true;
+    $("handoff").textContent="Press play or skip to the interview.";
+  });
+}
+function interviewMaya(){
+  const clip=$("briefing");
+  if(!clip)return;
+  clip.onended=null;
+  clip.pause();
+  sessionScene();
+  scrollTo(0,0);
+  document.querySelector(".choices button")?.focus({preventScroll:true});
+}
+function startVisit(audition=false) {
   history.replaceState(null, "", "#rounds");
   visit = {
-    stage: 0,
+    stage: 0, audition,
     asked: [],
     miss: [],
     log: [
       [
         "Dr. Chen",
-        "Good morning. I’m Dr. Chen. Maya used to run five miles. Now she stops halfway up the library stairs. Before we open her chart, what would you like to ask her?",
+        audition ? "Good morning. I’m Dr. Chen. Maya used to run five miles. Now she stops halfway up the library stairs. Before we open her chart, what would you like to ask her?" : chenTranscript,
       ],
     ],
   };
+  if (!audition) return showBriefing();
   sessionScene();
   speak(0);
 }
@@ -99,7 +128,7 @@ function sessionScene() {
               })
               .join("") +
             "<small>Illustrative reference intervals at right</small></div>"
-          : '<img src="rounds.jpg" alt="Dr. Chen meeting with Maya in consultation">';
+          : '<div style="overflow:hidden;border-radius:16px"><img src="rounds.jpg" style="transform:scale(1.7);transform-origin:100% 25%" alt="Maya at her consultation"></div>';
   let k = s > 3 ? s - 1 : s;
   let menu =
     s === 5
@@ -119,7 +148,7 @@ function sessionScene() {
                   .join("")
           }${s === 0 && asked.length ? btn("Review blood film →", "advanceVisit()", "gold") : ready ? btn(["", "Review labs →", "Visit the whiteboard →", "Finish rounds →"][k], "advanceVisit()", "gold") : ""}`;
   $("page").innerHTML =
-    `<div class=row><small>Teaching rounds　/　${s + 1} of 6</small><span class=push>${["Consultation", "Microscope", "Laboratory", "Whiteboard", "Teach-back", "Debrief"][s]}</span></div><div class=rounds><article>${media}${s === 1 ? '<p>Teaching film · Ed Uthman · <a href="#sources">Source & license</a></p>' : ""}${s !== 3 && s !== 5 ? '<audio id=voice controls preload=none src="' + (s===0?introSource():"chen"+[0,6,7,0,8][s]+".mp3?v=kokoro1") + '"></audio>' : ""}<div id=transcript role=log aria-label="Visit transcript">${log.map(([name, t]) => `<p><strong>${name}</strong>　${t}</p>`).join("")}</div></article><div class=choices><small>${s === 5 ? "Dr. Chen" : "Your turn"}</small>${menu}</div></div><p>Fictional encounter · Scripted dialogue · Synthetic narration · Kokoro ${imports.has(favorite())?"with imported introduction":""} · AI-generated portrait</p>`;
+    `<div class=row><small>Teaching rounds　/　${s + 1} of 6</small><span class=push>${["Consultation", "Microscope", "Laboratory", "Whiteboard", "Teach-back", "Debrief"][s]}</span></div><div class=rounds><article>${media}${s === 1 ? '<p>Teaching film · Ed Uthman · <a href="#sources">Source & license</a></p>' : ""}${!s && !visit.audition ? btn("Replay introduction", "showBriefing()") : s !== 3 && s !== 5 ? '<audio id=voice controls preload=none src="' + (s===0?introSource():"chen"+[0,6,7,0,8][s]+".mp3?v=kokoro1") + '"></audio>' : ""}<div id=transcript role=log aria-label="Visit transcript">${log.map(([name, t]) => `<p><strong>${name}</strong>　${t}</p>`).join("")}</div></article><div class=choices><small>${s === 5 ? "Dr. Chen" : "Your turn"}</small>${menu}</div></div><p>Fictional encounter · Scripted dialogue · Synthetic narration · Kokoro ${visit.audition?"· Voice audition":"· Synthesia introduction"} · AI-generated portrait</p>`;
   $("transcript").scrollTop = $("transcript").scrollHeight;
 }
 function respond(i) {

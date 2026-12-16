@@ -396,3 +396,9 @@ button:disabled {
     padding: 12px;
   }
 }
+.audition audio {width:100%;margin-bottom:12px}
+.audition .tile,.audition input {min-width:0;max-width:100%}
+.audition input {display:block;margin-top:8px}
+.audition .tile p {min-height:48px}
+.cast[aria-pressed=true]{background:#ffcf91;color:#062229}
+#selection{color:#9de5d3}
